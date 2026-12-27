@@ -27,7 +27,7 @@ ok('extra sets never cover another muscle', w.t.d===5&&w.t.n===30, w.t);
 ok('a swapped-in lift counts for its own muscle', w.m.Biceps.d===2&&w.m.Biceps.n===0, w.m);
 const left=await p.locator('.wkday').allTextContents();
 ok('left list marks the missed day and today', /^Tue.*not logged/.test(left[0])&&/^Today/.test(left[1])&&/^Fri/.test(left[2]), left);
-await p.locator('.wbody [data-g="0"] path').first().tap({force:true,timeout:4000}); ok('tapping a muscle says done of planned', /Quads · 3 of 4/.test(await p.locator('.toast').textContent()));
+await p.locator('.wbody [data-g="0"] path').first().tap({force:true,timeout:4000}); ok('tapping a muscle opens its history', (await p.locator('.sheettitle').textContent())==='Quads'); await p.evaluate(()=>openMuscle(null));
 w=await p.evaluate(()=>{const x=weekStatus([S('2026-11-13T09:00:00','B',{}),S('2026-11-09T09:00:00','B',{},{prog:'other'})],WORKOUTS,{...SCHEDULE,5:'B'},curProg(),null,3);return x.open.map(o=>o.dow+o.k);});
 ok('a session closes its own weekday; another program closes nothing', w.join()==='1A,2B,4B', w);
 w=await p.evaluate(()=>weekStatus(sessions,WORKOUTS,SCHEDULE,curProg(),['A','B'],3).open.map(o=>o.k)); ok('rotation plans the next workouts in order', w.join()==='B,B', w);

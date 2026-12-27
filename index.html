@@ -545,17 +545,12 @@
   .prcard { position:relative; width:min(360px,100%); text-align:center; padding:34px 26px 26px; border-radius:26px;
     background:linear-gradient(165deg, rgba(30,30,36,.96), rgba(18,18,22,.96)); border:1px solid rgba(var(--accent-rgb),.4);
     box-shadow:0 30px 90px rgba(0,0,0,.6), 0 0 60px rgba(var(--accent-rgb),.25), inset 0 1px 0 rgba(255,255,255,.1); animation:prpop .45s cubic-bezier(.2,1.3,.4,1); }
-  .prspark { font-size:52px; line-height:1; animation:prbounce .7s cubic-bezier(.2,1.4,.4,1) both; }
   .prkick { margin-top:12px; font-size:12px; font-weight:900; letter-spacing:.24em; color:var(--accent-hi); text-shadow:0 0 20px rgba(var(--accent-rgb),.6); }
   .prlift { margin-top:8px; font-size:26px; line-height:1.05; color:#fff; }
-  .prweight { margin-top:6px; font-size:44px; font-weight:900; color:#fff; letter-spacing:.01em; }
-  .prgain { margin-top:8px; font-size:13.5px; font-weight:800; color:var(--ok); }
-  .prmore { margin-top:14px; padding-top:13px; border-top:1px solid var(--border); color:var(--dim); font-size:13px; font-weight:700; line-height:1.7; }
   .prclose { margin-top:22px; width:100%; min-height:50px; border:0; border-radius:15px; font-weight:900; font-size:15px; letter-spacing:.03em;
     color:#fff; background:linear-gradient(135deg, var(--accent), var(--accent-hi)); box-shadow:0 8px 24px rgba(var(--accent-rgb),.4), inset 0 1px 0 rgba(255,255,255,.28); }
   @keyframes prfade { from{opacity:0} to{opacity:1} }
   @keyframes prpop { from{opacity:0; transform:translateY(14px) scale(.94)} to{opacity:1; transform:none} }
-  @keyframes prbounce { 0%{transform:scale(0) rotate(-18deg)} 60%{transform:scale(1.15) rotate(6deg)} 100%{transform:scale(1) rotate(0)} }
   .wtag { margin-top:7px; color:var(--faint); font-size:11px; font-weight:900; letter-spacing:.13em; text-transform:uppercase; }
   .mstatus { display:inline-block; margin-top:6px; font-size:11.5px; font-weight:900; letter-spacing:.14em; padding:4px 11px; border-radius:99px; }
   .mstatus.ok { background:rgba(74,222,128,.13); color:var(--ok); border:1px solid rgba(74,222,128,.3); }
@@ -1835,7 +1830,7 @@
   .rtag { margin-left:3px; color:var(--accent-hi); font-size:11px; font-weight:900; }
   .mstate { margin-left:auto; font-size:11px; font-weight:900; letter-spacing:.1em; color:var(--accent-hi); }
   .wsrows { margin-top:10px; }
-  .wsrow { display:flex; align-items:center; gap:10px; margin-bottom:9px; }
+  .wsrow { display:flex; align-items:center; gap:10px; width:100%; min-height:32px; padding:0; border:0; background:none; color:inherit; text-align:left; }
   .wsn { flex:none; width:86px; font-size:12.5px; font-weight:800; color:var(--dim); }
   .wstrack { position:relative; flex:1; height:12px; border-radius:99px; background:rgba(255,255,255,.05); overflow:hidden; }
   .wsfill { position:absolute; left:0; top:0; bottom:0; border-radius:99px; }
@@ -1964,7 +1959,6 @@
   /* completion + PR: rare moments, a little character, never from scale(0) */
   @keyframes ilComplete { from { transform:scale(.82); } 60% { transform:scale(1.06); } to { transform:scale(1); } }
   .exc.full .exidx { animation:ilComplete .3s var(--ease-out) both; }
-  @keyframes prbounce { 0% { opacity:0; transform:scale(.6) rotate(-12deg); } 60% { opacity:1; transform:scale(1.1) rotate(4deg); } 100% { transform:none; } }
   @keyframes pop { from { transform:scale(.7); opacity:0; } to { transform:none; opacity:1; } }
   /* reduced motion: keep fades, drop movement */
   @media (prefers-reduced-motion:reduce) {
@@ -1995,6 +1989,25 @@
   .bm-sw { display:inline-block; width:12px; height:12px; border-radius:3px; }
   .bm-sw.none { background:#3a3c41; } .bm-sw.todo { background:#8b9098; } .bm-sw.part { background:color-mix(in srgb,var(--accent) 60%,#8b9098); } .bm-sw.full { background:var(--accent); }
   .wbody { height:clamp(230px,36vh,340px); margin:10px 0 14px; } .wbody [data-g] { cursor:pointer; }
+  .wstap { text-align:center; }
+  .toast button { margin:-10px -8px -10px 12px; min-height:44px; padding:0 10px; border:0; background:none; color:var(--accent-hi); font:inherit; font-weight:900; }
+  .sclear { display:block; margin:14px auto 0; } .sclear[hidden] { display:none; }
+  .prcard { max-height:calc(100dvh - 48px); overflow-y:auto; }
+  .prtext { margin:12px 0 0; color:var(--dim); font-size:15px; line-height:1.45; }
+  .prclose.danger { background:#b91c1c; box-shadow:none; }
+  .prsec { width:100%; min-height:48px; margin-top:8px; border:1px solid var(--border2); border-radius:15px; background:none; color:var(--text); font-size:15px; font-weight:800; }
+  .fbody { height:clamp(150px,26vh,230px); margin-top:14px; }
+  .fstats { display:flex; justify-content:center; gap:22px; margin-top:14px; color:var(--dim); font-size:14px; } .fstats b { color:#fff; font-size:22px; }
+  .prcard .menusect { margin-top:16px; text-align:left; }
+  .frow { display:flex; justify-content:space-between; gap:12px; padding:7px 0; text-align:left; font-size:14px; } .frow span:last-child { flex:none; color:var(--dim); } .frow b { color:#fff; } .frow s { text-decoration:none; } .frow s::after { content:" \2192"; }
+  .frow i { color:var(--accent-hi); font-style:normal; font-size:12px; font-weight:800; white-space:nowrap; }
+  .mhist { position:relative; display:flex; align-items:flex-end; gap:6px; height:142px; }
+  .mcol { flex:1; min-width:0; display:flex; flex-direction:column; align-items:center; } .mcol b { font-size:13px; line-height:20px; } .mcol i { width:100%; max-width:44px; border-radius:5px 5px 0 0; background:var(--accent); } .mcol.now i { background:rgba(var(--accent-rgb),.5); }
+  .mcol small { height:20px; color:var(--dim); font-size:11px; line-height:22px; white-space:nowrap; }
+  .mline { position:absolute; left:0; right:0; border-top:2px dashed rgba(255,255,255,.45); pointer-events:none; }
+  .mlift { display:flex; justify-content:space-between; align-items:center; gap:12px; width:100%; min-height:52px; padding:6px 0; border:0; border-top:1px solid rgba(255,255,255,.07); background:none; color:var(--text); font-size:14px; text-align:left; }
+  .mlift small { display:block; margin-top:2px; color:var(--dim); font-size:12px; } .mlift > span:last-child { flex:none; color:var(--dim); font-size:13px; }
+  .mlift em { display:inline-block; min-width:38px; font-style:normal; font-weight:800; text-align:right; } .mlift em.up { color:var(--ok); } .mlift em.down { color:var(--warn); }
   .wkleft { margin-top:16px; }
   .wkday { display:flex; gap:12px; padding:9px 0; border-top:1px solid rgba(255,255,255,.06); font-size:14px; }
   .wkd { flex:none; width:44px; color:var(--accent-hi); font-weight:800; } .wkd.late, .wklate { color:var(--warn); } .wklate { font-size:12px; font-weight:700; white-space:nowrap; }
@@ -2124,8 +2137,8 @@
 </div></header>
 <div class="ambient" aria-hidden="true"><div class="agrid"></div><div class="aorb a"></div><div class="aorb b"></div><div class="aorb c"></div></div>
 <main id="main"></main>
-<script src="nutrition.js?v=17.1"></script>
-<script src="records.js?v=17.1"></script>
+<script src="nutrition.js?v=17.2"></script>
+<script src="records.js?v=17.2"></script>
 <script>
 
 "use strict";
@@ -2252,7 +2265,7 @@ SCHEDULE = BUILTIN_SCHEDULE;
 const SUPA = "https://dercdbnghufetxjplpgq.supabase.co";
 const SUPA_KEY = "sb_publishable_DwhAO12EzwOlMgLUpxdwkg_AuXGS3lY";
 const AUTH_KEY = "iron-log-auth";
-const APP_VERSION = "17.1";
+const APP_VERSION = "17.2";
 const THEMES = { ember:"Ember", rose:"Rose", ocean:"Ocean", forest:"Forest", crimson:"Crimson" };
 let theme = "ember";
 try { const t = localStorage.getItem("iron-log-theme"); if (t && THEMES[t]) theme = t; } catch(e){}
@@ -3101,6 +3114,8 @@ function athleteFlags(a){
     const best = sets3.map(x=>Math.max(...x.map(s=>s.r||0)));
     if (best[2] <= best[0]) stalled++;
   }
+  const behind = athleteBehind(a);
+  if (behind.length) flags.push({t:behind.slice(0,2).join(", ")+(behind.length>2 ? " +"+(behind.length-2) : "")+" under plan 3 wks", lvl:1});
   if (stalled) flags.push({t:stalled+" stalled lift"+(stalled>1?"s":""), lvl:1});
   if (a.days && a.days.length>=10){
     const sl = avgOf(a.days,"sleep_hours",7);
@@ -3326,7 +3341,7 @@ function renderTut(){
   h += T("Notes", "\u270E on a lift for lift notes (\u201Cknee tweaked set 2\u201D); the box under the lifts for session notes. Your coach sees both.");
   h += T("Plate calculator", "The barbell icon on each lift opens the calculator preloaded with your entered weight, a warm-up ramp to your work sets, and the exact plates drawn to scale. Uncheck the bar for plate-loaded machines \u2014 it switches to total plates.");
   h += T("Body & activity", "Log bodyweight (and waist) in Progress \u2014 the 30-day trend next to your training volume is the real scoreboard. Yoga, cardio, and walks log via <b>+ Log an activity</b> and count toward your weekly target.");
-  h += T("Fixing mistakes", "Tap \u270E on any session in Progress \u2192 Activity to correct weights and reps, or delete it entirely. Fat-fingered a 900 lb leg press? Gone, and your PRs recalculate.");
+  h += T("Fixing mistakes", "Started the wrong workout? <b>Clear this workout</b>, under your session notes, wipes it, with a few seconds to undo. Tap \u270E on any session in Progress \u2192 Activity to correct weights and reps, or delete it entirely. Fat-fingered a 900 lb leg press? Gone, and your PRs recalculate.");
   h += T("Warm-ups & drop sets", "Tap <b>Set 1: Working</b> under a lift to mark the selected set <b>Warm</b> or <b>Drop</b>. Warm-ups are ignored everywhere \u2014 volume, e1RM, PRs, and your next target. Drop sets count as volume but never set a PR or drive progression.");
   h += T("Effort (RPE or RIR)", "Turn on <b>Log effort per set</b> in the \u2630 menu and tap a chip to rate each set. Pick <b>RPE</b> (10 = nothing left) or <b>RIR</b> (reps in reserve, 0 = nothing left) under <b>Effort scale</b>. Lifts with an effort cap show the chips automatically: if the hardest set goes past the cap, the weight holds even when you hit every rep.");
   h += T("Progression rules", "Each lift follows a rule: <b>double</b> (climb the rep range, then add load), <b>linear</b> (hit the target reps on every set, then add load), <b>time</b> (holds and carries add 5 s), or <b>off</b> (just log it). Bad day? <b>Don\u2019t count this toward progression</b> on a lift, or on the whole session at the bottom, keeps those numbers from steering next time.");
@@ -3337,8 +3352,8 @@ function renderTut(){
   h += T("Deload weeks", "Every 7th training week the app cuts loads to ~50% automatically. Take it \u2014 that\u2019s when growth consolidates. Or hit Skip and the counter resets.");
   h += T("Never lose work", "Everything you type saves to your phone instantly \u2014 close the app mid-workout and it\u2019s waiting when you return. Forget to tap Save and the workout saves itself after an hour with no changes. Saved sessions sync to your account, so your history follows you to any device.");
   h += T("Strength standards", "Your estimated 1RM on the barbell lifts, ranked against population strength standards for your bodyweight \u2014 Beginner through Elite \u2014 with the exact number that gets you to the next level. Machine lifts don\u2019t map to standards, so only barbell movements appear.");
-  h += T("Progress tab", "<b>This week by muscle</b> shows sets done against your own program and which days cover the rest. <b>Your year</b> is one square per day, brighter for heavier sessions; tap one to see it. Below that: 30-day trends, muscle balance and recent PRs. Tap any lift for its full story: top-set chart, estimated 1RM trend, PR history, every session ever.");
-  if (profile && profile.is_coach) h += T("Coach tab", "Your roster: a body map of what each athlete has trained this week against their own program, sessions vs target, last trained, volume, latest note. Tap an athlete for their session-by-session lift table with progress arrows. Assign programs from the dropdown.");
+  h += T("Progress tab", "<b>This week by muscle</b> shows sets done against your own program and which days cover the rest. Tap a muscle for its last 8 weeks and whether each lift is going up. <b>Your year</b> is one square per day, brighter for heavier sessions; tap one to see it. Below that: 30-day trends, muscle balance and recent PRs. Tap any lift for its full story: top-set chart, estimated 1RM trend, PR history, every session ever.");
+  if (profile && profile.is_coach) h += T("Coach tab", "Your roster: a body map of what each athlete has trained this week against their own program, sessions vs target, any muscle that has been under plan for 3 weeks, last trained, volume, latest note. Tap an athlete for their session-by-session lift table with progress arrows. Assign programs from the dropdown.");
   h += '</div>';
   return h;
 }
@@ -3466,7 +3481,7 @@ function renderMenu(){
     ? '<button class="menuitem" onclick="whoopResync()">Re-sync WHOOP now</button>'
       +'<button class="menuitem" onclick="whoopDisconnect()">WHOOP connected \u2713 \u2014 disconnect</button>'
     : '<button class="menuitem" onclick="whoopConnect()">Connect WHOOP</button>');
-  h += '<button class="menuitem" onclick="clearEnteredConfirm()">Clear entered numbers</button>';
+  h += '<button class="menuitem" onclick="askClearWorkout()">Clear this workout</button>';
   h += '<button class="menuitem" onclick="toggleRpe()">Log effort per set <span class="mstate">'+(rpeOn?"ON":"OFF")+'</span></button>';
   h += '<button class="menuitem" onclick="toggleEffScale()">Effort scale <span class="mstate">'+effName()+'</span></button>';
   h += '<button class="menuitem" onclick="toggleRotation()">Schedule <span class="mstate">'+(rotationOn?"ROTATION":"WEEKDAYS")+'</span></button>';
@@ -3782,10 +3797,33 @@ function clearEntered(silent){
   if (!silent) toast("Entered numbers cleared.");
   render();
 }
-function clearEnteredConfirm(){
-  const n = Object.keys(values).filter(k=>(values[k]||[]).some(r=>r && (r.w!=="" || r.r!==""))).length;
-  if (n && !confirm("Clear the numbers you've entered? This does not touch saved sessions.")) return;
-  menuOpen=false; clearEntered();
+function askClearWorkout(){
+  menuOpen = false; render();
+  const n = Object.values(values).flat().filter(r=>r && Number(r.r)>0).length, saved = sessions.some(s=>s.id===savedSid);
+  if (!hasEntered(values) && !sessionNote && !wkStart){ toast("Nothing to clear."); return; }
+  showDialog("clear workout", '<div class="prlift disp">Clear this workout?</div>'
+    + '<p class="prtext">'+(n ? n+' logged set'+(n===1?'':'s')+' and' : 'Your entered weights and')+' any notes or swaps on this screen will go.'+(saved ? ' You already saved this workout, so choose what happens to the saved copy.' : '')+'</p>'
+    + (saved ? '<button class="prclose danger" onclick="clearWorkout(true)">Clear and delete the saved copy</button><button class="prsec" onclick="clearWorkout(false)">Clear the screen, keep the saved copy</button>'
+             : '<button class="prclose danger" onclick="clearWorkout(false)">Clear workout</button>')
+    + '<button class="prsec" onclick="dismissPR()">Cancel</button>');
+}
+function clearWorkout(delSaved){
+  dismissPR();
+  const was = {values, subs, sessionNote, noteDrafts, noProgDraft, sessNoProg, wkStart, savedSid, savedSnap, workoutId, day:dayKey()};
+  const gone = delSaved ? sessions.find(s=>s.id===savedSid) : null;
+  if (gone){ sessions = sessions.filter(s=>s!==gone); bumpSessions(); if (!deletedIds.includes(gone.id)) deletedIds.push(gone.id); persist(); }
+  clearEntered(true);
+  if (gone) pushLog();
+  toast(gone ? "Workout cleared and deleted." : "Workout cleared.", "", ()=>{
+    if (hasEntered(values) || was.day!==dayKey()){ toast("Can\u2019t undo \u2014 a new workout has started."); return; }
+    ({values, subs, sessionNote, noteDrafts, noProgDraft, sessNoProg, wkStart, savedSid, savedSnap, workoutId} = was);
+    if (gone){   // a new id, because the old one is marked deleted on every device
+      const back = Object.assign({}, gone, {id:gone.id+1});
+      sessions.push(back); sessions.sort((a,b)=>a.id-b.id); bumpSessions(); savedSid = back.id; persist(); pushLog();
+    }
+    _planStamp = null; if (wkStart) startWkTick();
+    saveDraft(); render(); toast("Workout restored.");
+  });
 }
 // If the app sits open past midnight, entered numbers belong to yesterday \u2014 drop them.
 function draftIsSaved(day, wid){
@@ -4056,8 +4094,8 @@ function volBand(){
 }
 // This week against the program: sets done (d) and planned (n) per muscle, and the workouts still open.
 // seq: the rotation order when rotation is on, otherwise null and the weekday schedule decides.
-function weekStatus(ss, W, S, prog, seq, target){
-  const wk = weekKey(new Date().toISOString()), muscle = {}, at = id=>{ const g = groupOf(id,W); return muscle[g]||(muscle[g]={d:0,n:0}); };
+function weekStatus(ss, W, S, prog, seq, target, wk=weekKey(new Date().toISOString())){
+  const muscle = {}, at = id=>{ const g = groupOf(id,W); return muscle[g]||(muscle[g]={d:0,n:0}); };
   const lifts = ss.filter(s=>!s.activity), now = lifts.filter(s=>weekKey(s.date)===wk), before = lifts.filter(s=>weekKey(s.date)<wk);
   const same = s=>s.prog===undefined || s.prog===prog;
   let open;
@@ -4076,7 +4114,8 @@ function weekStatus(ss, W, S, prog, seq, target){
   });
   return {muscle, open};
 }
-function myWeek(){ return weekStatus(sessions, WORKOUTS, SCHEDULE, curProg(), rotationOn ? rotationSeq() : null, WEEK_TARGET); }
+function myWeek(wk){ return weekStatus(sessions, WORKOUTS, SCHEDULE, curProg(), rotationOn ? rotationSeq() : null, WEEK_TARGET, wk); }
+function weekBack(n){ const d = new Date(); d.setHours(12,0,0,0); d.setDate(d.getDate()-7*n); return weekKey(d.toISOString()); }
 function weekTotals(muscle){   // extra sets on one muscle never cover for another
   return Object.values(muscle).reduce((t,m)=>({d:t.d+Math.min(m.d,m.n), n:t.n+m.n}), {d:0,n:0});
 }
@@ -4114,10 +4153,39 @@ function slotDay(x, i){
   const today = new Date().getDay();
   return x.dow===today ? "Today" : ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][x.dow];
 }
-function tapMuscle(ev){
-  const el = ev.target.closest("[data-g]"); if (!el) return;
-  const g = Object.keys(GROUP_SLUGS)[el.dataset.g], m = myWeek().muscle[g];
-  toast(g+" \u00B7 "+(!m ? "not in this week\u2019s plan" : m.n ? m.d+" of "+m.n+" sets this week" : m.d+" sets this week, none planned"));
+const dayless = label=>label.replace(/^(Sun|Mon|Tue|Wed|Thu|Fri|Sat) \u00B7 /,"");
+let muscleOpen = null;
+function openMuscle(g){ muscleOpen = g; render(); }
+function tapMuscle(ev){ const el = ev.target.closest("[data-g]"); if (el) openMuscle(Object.keys(GROUP_SLUGS)[el.dataset.g]); }
+function renderMuscle(){
+  const g = muscleOpen, weeks = [7,6,5,4,3,2,1,0].map(weekBack), got = weeks.map(k=>(myWeek(k).muscle[g]||{d:0}).d), plan = (myWeek().muscle[g]||{n:0}).n;
+  const top = Math.max(1, plan, ...got), day = k=>fmtDate(k+"T12:00:00"), lifts = {};
+  sessions.filter(s=>!s.activity && weekKey(s.date)>=weeks[0]).forEach(s=>{
+    for (const [id,sets] of Object.entries(s.entries||{})){
+      const ws = workSets(sets).filter(x=>x.r>0); if (!ws.length || groupOf(id)!==g) continue;
+      const l = lifts[id] || (lifts[id] = {n:0, tops:[]}); l.n += ws.length;
+      if (!s.deload) l.tops.push(ws.reduce((a,x)=>beats(x,a)?x:a, null));
+    }
+  });
+  const txt = x=>x.w>0 ? x.w+" \u00D7 "+x.r : String(x.r);
+  let h = '<div class="sheetback" onclick="openMuscle(null)"></div><div class="sheet" role="dialog" aria-label="'+esc(g)+' history">'
+    + '<div class="sheethead"><span class="sheettitle disp">'+esc(g)+'</span><span class="sheetsub">Working sets per week, last 8 weeks'+(plan ? '. The line is your plan: '+plan+'.' : '. Not in your current plan.')+'</span></div>'
+    + '<div class="mhist" role="img" aria-label="'+esc(weeks.map((k,i)=>"week of "+day(k)+": "+got[i]).join(", "))+'">'
+    + (plan ? '<span class="mline" style="bottom:calc(20px + '+(plan/top)+' * 100px)"></span>' : '')
+    + got.map((n,i)=>'<span class="mcol'+(i===7?' now':'')+'"><b class="num">'+n+'</b><i style="height:'+Math.round(n/top*100)+'px"></i><small>'+(i===7 ? "Now" : i%2 ? "" : day(weeks[i]))+'</small></span>').join("")+'</div>';
+  const ids = Object.keys(lifts).sort((a,b)=>lifts[b].n-lifts[a].n);
+  if (!ids.length) return h+'<p class="statline">No '+esc(g.toLowerCase())+' sets logged in the last 8 weeks.</p></div>';
+  h += '<div class="menusect wkleft">Lifts, best set then and now</div>';
+  ids.forEach(id=>{
+    const t = lifts[id].tops, a = t[0], b = t[t.length-1], way = t.length<2 ? "" : beats(b,a) ? "Up" : beats(a,b) ? "Down" : "Level";
+    h += '<button class="mlift" onclick="openMuscleLift(\''+slug(id)+'\')"><span><b>'+esc(exDisplayName(id))+'</b><small>'+lifts[id].n+' set'+(lifts[id].n===1?'':'s')+'</small></span>'
+      + '<span class="num">'+(!t.length ? "Deload only" : t.length<2 ? txt(b) : txt(a)+' \u2192 '+txt(b))+(way ? ' <em class="'+way.toLowerCase()+'">'+way+'</em>' : '')+'</span></button>';
+  });
+  return h+'<p class="statline">Tap a lift for its full chart. Deloads are left out of then and now.</p></div>';
+}
+function openMuscleLift(id){
+  muscleOpen = null; progressEx = id; render();
+  const el = document.getElementById("liftdetail"); if (el) el.scrollIntoView({block:"center"});
 }
 function weekPanel(){
   const {muscle, open} = myWeek(), t = weekTotals(muscle), {lo, hi} = volBand();
@@ -4128,11 +4196,11 @@ function weekPanel(){
     + '<div class="volhead"><span class="vh disp num">'+t.d+' of '+t.n+'</span><span class="delta flat">planned sets done</span></div>'
     + '<div class="sbody wbody" role="img" aria-label="'+esc(muscleSaid(muscle))+'" onclick="tapMuscle(event)">'+(BODY ? bodySvgs(bodySex(),"wm",muscle) : "")+'</div>'
     + '<div class="bm-legend"><span><i class="bm-sw none"></i>Not planned</span><span><i class="bm-sw todo"></i>To do</span><span><i class="bm-sw part"></i>Started</span><span><i class="bm-sw full"></i>Done</span></div>'
-    + '<div class="wsrows">';
+    + '<p class="statline wstap">Tap a muscle for its history.</p><div class="wsrows">';
   names.forEach(g=>{
     const m = muscle[g], full = m.d>=m.n;
-    h += '<div class="wsrow"><span class="wsn">'+esc(g)+'</span><span class="wstrack"><span class="wsfill'+(full?' full':'')+'" style="width:'+(m.n ? Math.min(100,Math.round(m.d/m.n*100)) : 100)+'%"></span></span>'
-      + '<span class="wsv num'+(full?' full':'')+'">'+(m.n ? m.d+' of '+m.n : m.d+' extra')+'</span></div>';
+    h += '<button class="wsrow" onclick="openMuscle(\''+g+'\')"><span class="wsn">'+esc(g)+'</span><span class="wstrack"><span class="wsfill'+(full?' full':'')+'" style="width:'+(m.n ? Math.min(100,Math.round(m.d/m.n*100)) : 100)+'%"></span></span>'
+      + '<span class="wsv num'+(full?' full':'')+'">'+(m.n ? m.d+' of '+m.n : m.d+' extra')+'</span></button>';
   });
   h += '</div>';
   const over = names.filter(g=>g!=="Other" && muscle[g].d>hi);
@@ -4143,7 +4211,7 @@ function weekPanel(){
     open.forEach((x,i)=>{
       const w = WORKOUTS[x.k], by = {}, late = x.dow!==undefined && pos(x.dow)<today;
       w.exercises.forEach(e=>{ const g = groupOf(e.id); by[g] = (by[g]||0)+e.sets; });
-      h += '<div class="wkday"><span class="wkd'+(late?' late':'')+'">'+slotDay(x,i)+'</span><div><b>'+esc(w.label.replace(/^(Sun|Mon|Tue|Wed|Thu|Fri|Sat) \u00B7 /,""))+'</b>'+(late?' <span class="wklate">not logged</span>':'')
+      h += '<div class="wkday"><span class="wkd'+(late?' late':'')+'">'+slotDay(x,i)+'</span><div><b>'+esc(dayless(w.label))+'</b>'+(late?' <span class="wklate">not logged</span>':'')
         + '<p>'+Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([g,n])=>esc(g)+'\u00A0'+n).join(" \u00B7 ")+'</p></div></div>';
     });
   } else h += '<p class="statline ok">Every planned workout is logged.</p>';
@@ -4357,10 +4425,11 @@ function haptic(kind){
     else if (kind==="pr") navigator.vibrate([18,40,18,40,34]);
   } catch(e){}
 }
-function toast(msg, cls){
+function toast(msg, cls, undo){
   document.querySelectorAll(".toast").forEach(t=>t.remove());
   const t=document.createElement("div"); t.className="toast"+(cls?" "+cls:""); t.textContent=msg; t.setAttribute("role","status"); document.body.appendChild(t);
-  clearTimeout(toastTimer); toastTimer=setTimeout(()=>{ t.classList.add("out"); setTimeout(()=>{ if(t.remove) t.remove(); },180); },2600);
+  if (undo){ const b=document.createElement("button"); b.textContent="Undo"; b.addEventListener("click", ()=>{ t.remove(); undo(); }); t.appendChild(b); }
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>{ t.classList.add("out"); setTimeout(()=>{ if(t.remove) t.remove(); },180); }, undo ? 10000 : 2600);
 }
 function findEx(exId){
   return effEx(workoutId).find(x=>x.id===exId)
@@ -4369,7 +4438,7 @@ function findEx(exId){
 
 // ================= Render =================
 function setTab(t){
-  tab=t; adjustOpen=null; if (t!=="coach"){ coachView=null; if (typeof nut!=="undefined") nut.coachUid=null; }
+  tab=t; muscleOpen=null; adjustOpen=null; if (t!=="coach"){ coachView=null; if (typeof nut!=="undefined") nut.coachUid=null; }
   if (typeof nut!=="undefined" && !nut._keepRecords){ nut.records=false; nut.recUp=null; }
   ["train","food","progress","coach"].forEach(x=>{
     const b=document.getElementById("tab-"+x);
@@ -4401,8 +4470,8 @@ function render(){
     : tab==="train" ? renderTrain() : tab==="food" ? (typeof renderFood==="function" ? renderFood() : "") : tab==="coach" ? renderCoach()
     : (typeof nut!=="undefined" && nut.records && typeof renderRecords==="function") ? renderRecords() : renderProgress())
     + (menuOpen ? renderMenu() : "") + (plateOpen ? renderPlates() : "") + (tutOpen ? renderTut() : "") + (fbOpen ? renderFeedback() : "")
-    + (histEdit ? renderHistEdit() : "") + (actOpen ? renderActivity() : "");
-  const ovKey = [menuOpen,plateOpen,tutOpen,fbOpen,!!histEdit,actOpen].map(Number).join("");
+    + (histEdit ? renderHistEdit() : "") + (actOpen ? renderActivity() : "") + (muscleOpen && tab==="progress" ? renderMuscle() : "");
+  const ovKey = [menuOpen,plateOpen,tutOpen,fbOpen,!!histEdit,actOpen,!!muscleOpen].map(Number).join("");
   document.body.classList.toggle("il-modal", ovKey.indexOf("1")>=0);
   m.classList.toggle("ovl-steady", ovKey===lastOvKey && ovKey.indexOf("1")>=0);
   lastOvKey = ovKey;
@@ -4665,6 +4734,7 @@ function renderTrain(){
     +'<span class="slmain"><b>'+esc(e.name)+'</b><span></span></span><span class="slcount num"></span></button>'; });
   h += '</div>';
   h += sessionNotesHtml();
+  h += '<button class="sact rm sclear" id="sclear" onclick="askClearWorkout()">Clear this workout</button>';
   // ===== Briefing =====
   let brief = '<h2 class="sect disp a">Briefing</h2><div class="brief glass a">';
   brief += '<div class="kicker"><span class="pulse still"></span>'+esc(dayName)+' \u00B7 '+fmtDate(new Date().toISOString())+(programName?' \u00B7 '+esc(programName):'')+'</div>'
@@ -4916,6 +4986,7 @@ function refreshSession(flash){
   if (!W || !$("setsleft")) return;
   const exs = effEx(workoutId), t = sessionTally(W), left = t.total-t.sets, muscle = {};
   const show = (el,txt)=>{ el.hidden = !txt; if (txt) el.textContent = txt; };
+  $("sclear").hidden = !hasEntered(values);
   $("setsleft").textContent = !left ? "All sets done." : left+(left===1?" set left.":" sets left.");
   let next = null;
   exs.forEach((e,n)=>{
@@ -5182,34 +5253,51 @@ function saveSession(auto){
   if (auto) softRender(); else render();
   pushLog();
   if (auto){ if (stored) toast("Workout auto-saved \u2014 "+logged+" lifts. Nothing changed for an hour."); return; }
-  // celebratory PR moment fires AFTER save completes, never mid-workout
-  if (prs.length) showPR(prs);
-  else if (stored){ haptic("save"); toast((upd?"Updated":"Saved")+" \u2014 "+logged+" lifts logged."); }
+  if (stored) showFinish(sess, prs, !!upd);   // if this phone couldn't store it, that warning must stay visible
 }
-let prCelebrating = false;
-function showPR(prs){
-  prCelebrating = true;
+function showDialog(label, inner){
   document.querySelectorAll(".protal").forEach(t=>t.remove());
-  const many = prs.length>1;
-  const head = prs[0];
-  const gain = head.prev ? (head.w-head.prev) : 0;
-  let inner = '<div class="prcard">'
-    + '<div class="prspark">\uD83C\uDFC6</div>'
-    + '<div class="prkick">'+(many?prs.length+' NEW PRS':'NEW PR')+'</div>'
-    + '<div class="prlift disp">'+esc(head.name)+'</div>'
-    + '<div class="prweight num">'+head.w+' lb</div>'
-    + (gain>0?'<div class="prgain">+'+gain+' lb over your best</div>':'')
-    + (many?'<div class="prmore">'+prs.slice(1).map(p=>esc(p.name)+' \u00B7 '+p.w+' lb').join('<br>')+'</div>':'')
-    + '<button class="prclose" onclick="dismissPR()">Nice.</button>'
-    + '</div>';
   const el = document.createElement("div");
   el.className = "protal";
-  el.innerHTML = '<div class="prback" onclick="dismissPR()"></div>'+inner;
+  el.innerHTML = '<div class="prback" onclick="dismissPR()"></div><div class="prcard" role="dialog" aria-modal="true" aria-label="'+label+'">'+inner+'</div>';
   document.body.appendChild(el);
-  haptic("pr");
+}
+// What the next planned workout is, after today.
+function nextUp(){
+  if (rotationOn){ const k = rotationNextAfterToday(); return k ? {day:"Next", k} : null; }
+  for (let i=1;i<=7;i++){
+    const d = new Date(); d.setDate(d.getDate()+i);
+    const k = scheduleFor(d.getDay()); if (k) return {day: i===1 ? "Tomorrow" : d.toLocaleDateString(undefined,{weekday:"long"}), k};
+  }
+  return null;
+}
+// Lifts whose best set beat the last time they were trained (deloads aside). Reads history before this session.
+function beatLast(sess){
+  const top = sets=>workSets(sets).filter(x=>x.r>0).reduce((a,x)=>beats(x,a)?x:a, null), out = [];
+  if (sess.deload) return out;
+  for (const [id,sets] of Object.entries(sess.entries)){
+    const now = top(sets), past = sessions.filter(s=>s.id!==sess.id && s.date<sess.date && !s.deload).map(s=>top(s.entries && s.entries[id])).filter(Boolean), was = past[past.length-1];
+    if (now && was && beats(now, was)) out.push({id, now, was, best:past.every(x=>beats(now,x))});
+  }
+  return out;
+}
+function showFinish(sess, prs, updated){
+  const muscle = {}, at = g=>muscle[g]||(muscle[g]={d:0,n:0}), next = nextUp(), vol = sessVol(sess);
+  let sets = 0;
+  effEx(workoutId).forEach(e=>{
+    const d = workSets(sess.entries[e.id]).filter(x=>x.r>0).length, m = at(liftGroup(e));
+    m.d += d; m.n += Math.max(d, e.sets); sets += d;
+  });
+  const txt = x=>x.w>0 ? x.w+" \u00D7 "+x.r : x.r, up = beatLast(sess).sort((a,b)=>b.best-a.best);
+  showDialog("workout saved", '<div class="prkick">'+(updated ? "Workout updated" : "Workout saved")+'</div><div class="prlift disp">'+esc(WORKOUTS[workoutId].label)+'</div>'
+    + (BODY ? '<div class="sbody fbody" role="img" aria-label="'+esc("Trained: "+muscleSaid(muscle))+'">'+bodySvgs(bodySex(),"fin",muscle)+'</div>' : '')
+    + '<div class="fstats num"><span><b>'+sets+'</b> sets</span>'+(vol ? '<span><b>'+fmtK(vol)+'</b> lb</span>' : '')+(sess.mins ? '<span><b>'+sess.mins+'</b> min</span>' : '')+'</div>'
+    + (up.length ? '<div class="menusect">Beat last time</div>'+up.map(u=>'<div class="frow"><span>'+esc(exDisplayName(u.id))+(u.best ? ' <i>Best ever</i>' : '')+'</span><span class="num"><s>'+txt(u.was)+'</s> <b>'+txt(u.now)+'</b></span></div>').join("") : '')
+    + (next ? '<div class="menusect">Next up</div><div class="frow"><span>'+esc(dayless(WORKOUTS[next.k].label))+'</span><span>'+next.day+'</span></div>' : '')
+    + '<button class="prclose" onclick="dismissPR()">Done</button>');
+  haptic(prs.length ? "pr" : "save");
 }
 function dismissPR(){
-  prCelebrating = false;
   document.querySelectorAll(".protal").forEach(t=>t.remove());
 }
 function muteStall(exId){
@@ -5357,7 +5445,7 @@ function liftDetailPanel(){
   const e1s = rows.filter(r=>r.e1).map(r=>r.e1);
   const curE1 = e1s.length?e1s[e1s.length-1]:null;
   const prevE1 = e1s.length>1?e1s[e1s.length-2]:null;
-  h += '<div class="panel a"><div class="volhead"><span class="vh disp" style="font-size:17px">'+esc(e.name)+'</span>'
+  h += '<div class="panel a" id="liftdetail"><div class="volhead"><span class="vh disp" style="font-size:17px">'+esc(e.name)+'</span>'
     +'<span class="vh disp num" style="margin-left:auto">'+(rows.length? (bw? rows[rows.length-1].bestR+(" reps") : rows[rows.length-1].topW+" lb") : "\u2013")+'</span>'
     +(curE1?'<span class="delta num '+(prevE1&&curE1<prevE1?"down":"up")+'">e1RM '+curE1+(prevE1?(curE1>=prevE1?' \u2191':' \u2193'):'')+'</span>':'')
     +'</div>'+svgLine(chart.slice(-16), bw?{}:{unit:" lb"})
@@ -5744,11 +5832,20 @@ function renderAthleteDetail(){
   h += '</tbody></table></div>';
   return h;
 }
-function athleteWeek(a){   // each athlete against their own program, not the coach's
+function athleteWeek(a, wk){   // each athlete against their own program, not the coach's
   const p = coachData.programs.find(x=>x.id===a.program_id), d = p && p.data && p.data.workouts ? p.data : null, W = d ? readProgram(d) : {};
   const own = Object.keys(W).length>0, target = own ? Math.round(numIn(d.weekTarget, 5, 1, 14)) : 5;
   return Object.assign({target, sex: p && /^female/.test(p.path||"") ? "female" : "male"},
-    weekStatus(a.sessions, own ? W : BUILTIN_WORKOUTS, own ? readSchedule(d, W) : BUILTIN_SCHEDULE, a.program_id||"builtin", null, target));
+    weekStatus(a.sessions, own ? W : BUILTIN_WORKOUTS, own ? readSchedule(d, W) : BUILTIN_SCHEDULE, a.program_id||"builtin", null, target, wk));
+}
+// Muscles under three quarters of plan in each of the last 3 full weeks. Says nothing unless every one of those weeks
+// has training and all of it is on the current program: time off and program changes are not a missed muscle.
+function athleteBehind(a){
+  const weeks = [1,2,3].map(weekBack), prog = a.program_id||"builtin", lifts = a.sessions.filter(s=>!s.activity);
+  if (!weeks.every(k=>{ const w = lifts.filter(s=>weekKey(s.date)===k); return w.length && w.every(s=>s.prog===undefined || s.prog===prog); })) return [];
+  const st = weeks.map(k=>athleteWeek(a,k).muscle), short = (m,g)=>m[g] && m[g].n>0 && m[g].d < .75*m[g].n;
+  const miss = g=>st.reduce((t,m)=>t+1-m[g].d/m[g].n, 0);
+  return Object.keys(st[0]).filter(g=>g!=="Other" && st.every(m=>short(m,g))).sort((x,y)=>miss(y)-miss(x));
 }
 function renderCoach(){
   if (!coachData) return '<div class="panel a"><p class="empty">Loading roster\u2026</p></div>';

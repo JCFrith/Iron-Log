@@ -179,8 +179,6 @@
   .day.rest { opacity:.4; pointer-events:none; }
 
   /* ============ Exercise cards ============ */
-  .exlist { display:grid; gap:12px; }
-  @media (min-width:760px){ .exlist { grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; } }
   .exc {
     position:relative; overflow:hidden; border:1px solid var(--border); border-radius:20px; padding:15px;
     background:linear-gradient(145deg,rgba(28,28,28,.94),rgba(17,17,17,.91));
@@ -269,16 +267,12 @@
   .adjust.open { grid-template-rows:1fr; }
   .adjust > div { overflow:hidden; }
   .adjinner { padding-top:12px; display:grid; gap:8px; }
-  .setrow { display:grid; grid-template-columns:44px minmax(0,1fr) minmax(0,.85fr); gap:8px; align-items:center; border-radius:14px; }
-  .setrow.rm { grid-template-columns:44px minmax(0,1fr) minmax(0,.85fr) 38px; }
   .rmset {
     width:38px; height:46px; border-radius:12px; border:1px solid rgba(252,165,165,.25);
     background:rgba(42,23,23,.8); color:var(--danger); font-size:14px;
     transition:transform .15s var(--sp);
   }
   .rmset:active { transform:scale(.9); }
-  .setrow:focus-within { background:rgba(255,255,255,.025); }
-  .setlbl { color:var(--dim); font-family:var(--display); font-size:12px; font-weight:900; letter-spacing:.08em; text-transform:uppercase; }
   .stepper {
     display:grid; grid-template-columns:44px minmax(50px,1fr) 44px; min-height:46px;
     border:1px solid rgba(255,255,255,.08); border-radius:13px; overflow:hidden; background:#101010;
@@ -294,13 +288,6 @@
     background:#101010; color:#fff; text-align:center; font-size:16px; font-weight:800; outline:none; padding:0 4px;
     -webkit-appearance:none; appearance:none;
   }
-  .prefillbtn {
-    width:100%; min-height:44px; margin-bottom:8px; border-radius:14px;
-    border:1px solid rgba(var(--accent-rgb),.35); background:rgba(var(--accent-rgb),.08);
-    color:var(--accent-hi); font-weight:800; font-size:13px;
-    transition:transform .15s var(--sp);
-  }
-  .prefillbtn:active { transform:scale(.98); }
   .addset {
     width:100%; min-height:44px; border:1px dashed var(--faint); border-radius:14px;
     background:transparent; color:var(--dim); font-weight:800; font-size:13px;
@@ -592,9 +579,6 @@
   .insight .itxt { color:var(--dim); font-size:12.5px; font-weight:700; line-height:1.55; }
   .insight .itxt b { color:var(--text); }
   .wkbegin { margin-top:10px; }
-  .wkrunning { display:flex; align-items:center; gap:8px; margin-top:12px; color:var(--dim); font-size:13px; font-weight:800; }
-  .wkrunning b { color:var(--text); font-size:14px; }
-  .wkrunning .pulse { width:8px; height:8px; border-radius:99px; background:var(--ok); animation:pulseA 1.6s ease-in-out infinite; }
   @keyframes pulseA { 0%,100%{opacity:.4} 50%{opacity:1} }
   .stdrow { padding:10px 0; border-top:1px solid var(--border); }
   .stdrow:first-child { border-top:0; padding-top:2px; }
@@ -1132,7 +1116,6 @@
   }
   .baction:active { transform:scale(.975); box-shadow:0 10px 24px rgba(var(--accent-rgb),.22); }
   .wkbegin { margin-top:12px; }
-  .wkrunning { padding:10px 12px; border-radius:13px; background:rgba(74,222,128,.055); border:1px solid rgba(74,222,128,.1); }
 
   .switchrow {
     position:relative;
@@ -1210,7 +1193,6 @@
   .wimp { gap:12px; }
 
   /* Exercise workspace */
-  .exlist { gap:14px; perspective:1200px; }
   .exc {
     position:relative;
     isolation:isolate;
@@ -1364,18 +1346,6 @@
   .coachrec { border-top:1px solid rgba(255,255,255,.055); padding-top:8px; }
 
   .adjinner { gap:9px; }
-  .setrow {
-    padding:3px;
-    border:1px solid transparent;
-    border-radius:15px;
-    transition:background .22s ease,border-color .22s ease,transform .2s var(--motion-spring);
-  }
-  .setrow:focus-within {
-    background:rgba(var(--accent-rgb),.035);
-    border-color:rgba(var(--accent-rgb),.085);
-    transform:translate3d(0,-1px,0);
-  }
-  .setlbl { color:var(--dim); }
   .stepper {
     min-height:48px;
     border-radius:14px;
@@ -1404,18 +1374,11 @@
     transition:background .2s ease,color .2s ease,transform .2s var(--motion-spring);
   }
   .stepper input:focus { background:rgba(var(--accent-rgb),.045); }
-  .prefillbtn,
   .addset {
     min-height:46px;
     border-radius:15px;
     transition:transform .2s var(--motion-spring),background .2s ease,border-color .2s ease,color .2s ease;
   }
-  .prefillbtn {
-    border-color:rgba(var(--accent-rgb),.34);
-    background:linear-gradient(145deg,rgba(var(--accent-rgb),.13),rgba(var(--accent-rgb),.05));
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.04);
-  }
-  .prefillbtn:active,
   .addset:active { transform:scale(.975); }
   .addset { border-color:rgba(255,255,255,.16); }
   .rmset { border-radius:13px; }
@@ -1751,7 +1714,6 @@
   @media (min-width:760px) {
     main { padding-top:24px; }
     .brief,.brief.glass { padding:27px; }
-    .exlist { grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; }
     .sheet { left:50%; right:auto; width:min(760px,calc(100% - 24px)); transform:translateX(-50%); border-radius:28px 28px 0 0; }
     @keyframes motionSheet {
       from { opacity:0; transform:translate3d(-50%,44px,0) scale(.985); }
@@ -1788,9 +1750,6 @@
     .exidx { min-width:34px; height:34px; }
     .explan { padding:4px 7px; font-size:11px; }
     .notebtn { width:36px; height:36px; }
-    .setrow { grid-template-columns:40px minmax(0,1fr) minmax(0,.9fr); gap:6px; }
-    .setrow.rm { grid-template-columns:40px minmax(0,1fr) minmax(0,.9fr) 36px; }
-    .setrow.bwrow { grid-template-columns:40px minmax(0,1fr); }
     .stepper { grid-template-columns:40px minmax(46px,1fr) 40px; }
     .stepper button { min-width:40px; }
     .savebar { padding-left:10px; padding-right:10px; }
@@ -1825,14 +1784,6 @@
   }
 
   /* ============ v13.1 ports (ambient layer, schedule strip, ring satellite) ============ */
-  .typehint { margin:8px 0 0; color:var(--faint); font-size:11.5px; font-weight:700; text-align:center; }
-  .typehint b { color:var(--dim); }
-  button.setlbl { border:0; background:none; padding:0; color:var(--faint); font:inherit; font-size:11px; font-weight:900;
-    letter-spacing:.06em; text-transform:uppercase; text-align:left; border-radius:8px; transition:color .18s, background .18s; }
-  button.setlbl.tagged { padding:4px 6px; text-align:center; }
-  .setrow.tw button.setlbl { color:var(--warn); background:rgba(251,191,36,.13); }
-  .setrow.td button.setlbl { color:#93c5fd; background:rgba(147,197,253,.13); }
-  .setrow.tw .stepper input, .setrow.td .stepper input { opacity:.72; }
   .stag.w { color:var(--warn); }
   .stag.d { color:#93c5fd; }
   .stag sup { font-size:11px; font-weight:900; margin-left:1px; opacity:.85; }
@@ -1956,7 +1907,6 @@
   .silink { min-height:44px; display:inline-flex; align-items:center; }
   .exnamebtn { min-height:44px; }
   .themebtn { min-height:44px; }
-  button.setlbl { min-height:44px; width:100%; text-align:left; }
   /* inputs at 16px so iOS does not auto-zoom on focus now that pinch zoom is allowed */
   input, select, textarea, .stepper input { font-size:16px !important; }
   .stepper input::placeholder { font-size:13px !important; letter-spacing:0 !important; }
@@ -1969,9 +1919,6 @@
   .chip.on { border-color:var(--accent); background:rgba(var(--accent-rgb),.16); color:#fff; }
   .chip:active { transform:scale(.96); }
   @media (max-width:560px) {
-    .setrow { grid-template-columns:44px minmax(0,1fr) minmax(0,.9fr); }
-    .setrow.rm { grid-template-columns:44px minmax(0,1fr) minmax(0,.9fr) 36px; }
-    .setrow.bwrow { grid-template-columns:44px minmax(0,1fr); }
   }
   /* ============ v15.1 motion pass (Emil Kowalski design-engineering rules) ============ */
   :root {
@@ -1988,7 +1935,7 @@
   .setchip, .adjbtn { transition:transform .14s var(--ease-out), background-color .18s ease, border-color .18s ease, color .18s ease, box-shadow .18s ease; }
   .spark { transition:transform .14s var(--ease-out), border-color .2s ease, background-color .2s ease; }
   /* press feedback: one consistent subtle scale */
-  .baction:active, .savebtn:active, .prefillbtn:active, .opt:active, .addset:active, .abtn:active,
+  .baction:active, .savebtn:active, .opt:active, .addset:active, .abtn:active,
   .sibtn:active, .fbk:active, .chip:active, .coachcard:active, .tabs button:active, .switchrow button:active,
   .spark:active, .pathbtn:active, .daychip:active { transform:scale(.97); }
   .burger:active, .notebtn:active, .delbtn:active, .rmset:active, .setchip:active, .adjbtn:active,
@@ -2105,6 +2052,65 @@
   .sibarsub { display:block; margin-top:2px; color:#aca7a1; font-size:12.5px; }
   .sibargo { font-size:22px; color:var(--accent-hi); }
   :focus-visible { outline:2px solid var(--accent-hi, #ff8a3d); outline-offset:2px; }
+
+  /* ===== v17: session screen ===== */
+  [hidden] { display:none !important; }
+  .shero { scroll-margin-top:110px; margin-bottom:12px; }
+  .sherotop { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
+  .sheromain { min-width:0; }
+  .skick { display:flex; flex-wrap:wrap; align-items:center; gap:0 10px; color:var(--accent-hi); font-size:14px; font-weight:700; }
+  .skick b { color:var(--text); }
+  .skick .silink { min-height:44px; margin:0; padding:0 4px; width:auto; }
+  .setsleft { margin:0; font-size:clamp(34px,10.4vw,56px); line-height:1; color:#fff; white-space:nowrap; }
+  .shero .ring, .shero .ring svg { width:66px; height:66px; }
+  .shero .ring { filter:none; margin-bottom:18px; } .shero .ringarc { filter:none; }
+  .shero .ring .rv { font-size:20px; } .shero .ring .rl { position:absolute; top:68px; font-size:12px; letter-spacing:0; text-transform:none; }
+  .shero .ringsat { display:none; }
+  .sbody { display:flex; justify-content:center; gap:4%; height:clamp(170px,25vh,280px); margin-top:8px; }
+  .sbody svg:not(.sdefs) { height:100%; width:auto; max-width:48%; }
+  .sdefs { position:absolute; }
+  .sbody stop { transition:stop-color .45s ease-out; }
+  .sbody .cur { stroke:var(--accent-hi); stroke-width:5; }
+  .lvt { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:14px; }
+  .lvt span { display:block; color:var(--dim); font-size:13.5px; line-height:1.4; }
+  .lvt .lvl { font-size:12.5px; }
+  .lvt b { display:block; margin:1px 0; font-size:18px; color:#fff; }
+  .lvt i { font-style:normal; font-size:14px; color:var(--accent-hi); }
+  .lvt .pr { color:var(--ok); font-weight:700; }
+  .spills { display:flex; gap:8px; margin-top:14px; }
+  .spill { flex:1 1 0; min-width:0; height:62px; padding:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
+    border:2px solid var(--border2); border-radius:16px; background:transparent; color:var(--dim);
+    transition:transform .12s ease-out, background-color .2s ease, border-color .2s ease; }
+  .spill > * { pointer-events:none; }
+  .spill b { font-size:22px; line-height:1; }
+  .spill span { font-size:12px; white-space:nowrap; }
+  .spill.next { border-color:var(--accent-hi); color:#fff; }
+  .spill.done { border-color:var(--accent-deep); background:var(--accent-deep); color:#fff; }
+  .spill.done.sel { box-shadow:0 0 0 2px #17171a, 0 0 0 4px var(--text); }
+  .spill:active { transform:scale(.96); }
+  .sedit { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:14px; }
+  .sedit.one { grid-template-columns:1fr; }
+  .sedit label { display:block; margin-bottom:5px; color:var(--dim); font-size:12.5px; }
+  .sacts { display:flex; flex-wrap:wrap; align-items:center; gap:8px; min-height:44px; margin-top:12px; color:var(--dim); font-size:14px; }
+  .sact { min-height:44px; padding:0 14px; border:1px solid var(--border2); border-radius:12px; background:transparent; color:var(--text); font-size:14px; font-weight:700; }
+  .sact.go { border-color:transparent; background:var(--text); color:#0a0a0a; }
+  .sact.tw { color:var(--warn); } .sact.td { color:#93c5fd; } .sact.rm { color:var(--danger); }
+  .sact:active { transform:scale(.97); }
+  /* one-row save bar: the set buttons stay visible while resting */
+  .savebar .savein { display:grid; grid-template-columns:minmax(0,1fr) auto auto; align-items:center; gap:0 8px; padding:8px; }
+  .savebar .restchip { grid-column:1; grid-row:1; width:auto; min-height:44px; margin:0; padding:0 10px; font-size:14px; white-space:nowrap; }
+  .savebar .restchip.plus { grid-column:2; grid-row:1; }
+  .savebar .tally { grid-column:1; grid-row:2; margin:0; padding:0 4px; text-align:left; white-space:nowrap; }
+  .savebar .savebtn { grid-column:3; grid-row:1 / 3; width:auto; min-height:52px; padding:0 22px; font-size:17px; }
+  .savebar .savebtn::after { display:none; }
+  .slist { display:block; }
+  .slift { display:flex; align-items:center; gap:12px; width:100%; min-height:58px; padding:8px 2px; border:0; border-bottom:1px solid var(--border);
+    background:none; color:var(--text); text-align:left; }
+  .slmain { flex:1; min-width:0; } .slmain b { display:block; font-size:16px; } .slmain span { display:block; margin-top:2px; color:var(--dim); font-size:13px; }
+  .slcount { color:var(--dim); font-size:15px; font-weight:700; }
+  .slift[aria-current] b { color:var(--accent-hi); }
+  .slift.full .slcount { color:var(--ok); }
+  @media (prefers-reduced-motion:reduce) { .sbody stop, .spill { transition:none; } .spill:active, .sact:active { transform:none; } }
 </style>
 </head>
 <body>
@@ -2131,8 +2137,8 @@
 </div></header>
 <div class="ambient" aria-hidden="true"><div class="agrid"></div><div class="aorb a"></div><div class="aorb b"></div><div class="aorb c"></div></div>
 <main id="main"></main>
-<script src="nutrition.js?v=16.5"></script>
-<script src="records.js?v=16.5"></script>
+<script src="nutrition.js?v=17.0"></script>
+<script src="records.js?v=17.0"></script>
 <script>
 
 "use strict";
@@ -2251,7 +2257,7 @@ SCHEDULE = BUILTIN_SCHEDULE;
 const SUPA = "https://dercdbnghufetxjplpgq.supabase.co";
 const SUPA_KEY = "sb_publishable_DwhAO12EzwOlMgLUpxdwkg_AuXGS3lY";
 const AUTH_KEY = "iron-log-auth";
-const APP_VERSION = "16.5";
+const APP_VERSION = "17.0";
 const THEMES = { ember:"Ember", rose:"Rose", ocean:"Ocean", forest:"Forest", crimson:"Crimson" };
 let theme = "ember";
 try { const t = localStorage.getItem("iron-log-theme"); if (t && THEMES[t]) theme = t; } catch(e){}
@@ -3317,16 +3323,16 @@ function renderTut(){
   let h = '<div class="sheetback" onclick="toggleTut()"></div>';
   h += '<div class="sheet" role="dialog" aria-label="how it works">';
   h += '<div class="sheethead"><span class="sheettitle disp">How Iron Log works</span><span class="sheetsub">The 60-second tour</span></div>';
-  h += T("Coach targets", "Every lift card tells you what to do today. <b>Beat last</b>: same weight, one more rep. Hit the top of the rep range on every set and it flips to <b>\u25B2 Add weight</b>. First time on a lift? Set a comfortable baseline \u2014 the system takes it from there.");
+  h += T("Coach targets", "The lift card tells you what to do today. <b>Beat last</b>: same weight, one more rep. Hit the top of the rep range on every set and it flips to <b>\u25B2 Add weight</b>. First time on a lift? Set a comfortable baseline \u2014 the system takes it from there.");
   h += T("Workout timer", "Tap <b>Begin workout</b> when you start (or just log your first set \u2014 the clock starts itself). Saving stamps the duration, and once a workout has a couple of timed sessions the app tells you how long it usually takes, so you know what gym window to book.");
-  h += T("Logging", "Tap <b>Fill session to plan</b> to load suggested weights for the whole workout (or Prefill per lift), then enter reps as you finish each set. A set saves once it has reps \u2014 leave the weight blank for bodyweight work. + Add set for extras; \u2715 removes them.");
+  h += T("Logging", "Tap a set when you finish it. It logs the target weight and reps, starts your rest, and lights up the muscle. Missed the target? Change the reps or weight right after, or tap <b>Undo</b>. Changing the weight carries to the sets you have left. Tap any lift in the list to jump to it.");
   h += T("Swap a lift", "Tap a lift\u2019s name to pick an alternative for that body part. The sub inherits today\u2019s sets and reps, builds its own history, and the prescribed lift returns next session.");
-  h += T("Rest timer", "Starts automatically when you enter reps. Tap the chip to skip.");
-  h += T("Notes", "\u270E on a lift for lift notes (\u201Cknee tweaked set 2\u201D); the box above Save for session notes. Your coach sees both.");
+  h += T("Rest timer", "Starts automatically when you log a set. Tap the chip to skip.");
+  h += T("Notes", "\u270E on a lift for lift notes (\u201Cknee tweaked set 2\u201D); the box under the lifts for session notes. Your coach sees both.");
   h += T("Plate calculator", "The barbell icon on each lift opens the calculator preloaded with your entered weight, a warm-up ramp to your work sets, and the exact plates drawn to scale. Uncheck the bar for plate-loaded machines \u2014 it switches to total plates.");
   h += T("Body & activity", "Log bodyweight (and waist) in Progress \u2014 the 30-day trend next to your training volume is the real scoreboard. Yoga, cardio, and walks log via <b>+ Log an activity</b> and count toward your weekly target.");
   h += T("Fixing mistakes", "Tap \u270E on any session in Progress \u2192 Activity to correct weights and reps, or delete it entirely. Fat-fingered a 900 lb leg press? Gone, and your PRs recalculate.");
-  h += T("Warm-ups & drop sets", "Tap a set\u2019s label to mark it <b>Warm</b> or <b>Drop</b>. Warm-ups are ignored everywhere \u2014 volume, e1RM, PRs, and your next target. Drop sets count as volume but never set a PR or drive progression.");
+  h += T("Warm-ups & drop sets", "Tap <b>Set 1: Working</b> under a lift to mark the selected set <b>Warm</b> or <b>Drop</b>. Warm-ups are ignored everywhere \u2014 volume, e1RM, PRs, and your next target. Drop sets count as volume but never set a PR or drive progression.");
   h += T("Effort (RPE or RIR)", "Turn on <b>Log effort per set</b> in the \u2630 menu and tap a chip to rate each set. Pick <b>RPE</b> (10 = nothing left) or <b>RIR</b> (reps in reserve, 0 = nothing left) under <b>Effort scale</b>. Lifts with an effort cap show the chips automatically: if the hardest set goes past the cap, the weight holds even when you hit every rep.");
   h += T("Progression rules", "Each lift follows a rule: <b>double</b> (climb the rep range, then add load), <b>linear</b> (hit the target reps on every set, then add load), <b>time</b> (holds and carries add 5 s), or <b>off</b> (just log it). Bad day? <b>Don\u2019t count this toward progression</b> on a lift, or on the whole session at the bottom, keeps those numbers from steering next time.");
   h += T("Rotation", "Prefer A, B, C\u2026 in order instead of fixed weekdays? Set <b>Schedule</b> to <b>Rotation</b> in \u2630. The next session is always the one after the last you logged.");
@@ -3663,6 +3669,8 @@ let tab = "train";
 let values = {};
 let progressEx = "leg-press";
 let adjustOpen = null;
+let curLift = null, selSet = null;   // Session tab: lift on the card, set the steppers edit
+let lastLogged = "";                 // "lift:set" that started the current rest
 let subs = {};       // slotKey -> substitute lift name (per session)
 let pickerFor = null; // prescribed exercise id whose picker is open
 let histEdit = null;  // session id being edited
@@ -3735,6 +3743,7 @@ function startWkTick(){
   wkTimerInt = setInterval(()=>{
     const el = document.getElementById("wktimer");
     if (!el || !wkStart) return;
+    el.hidden = false;
     const s = Math.floor((Date.now()-wkStart)/1000);
     el.textContent = Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
   }, 1000);
@@ -3772,7 +3781,7 @@ try {
 } catch(e){}
 function clearEntered(silent){
   values={}; subs={}; sessionNote=""; noteDrafts={}; noProgDraft={}; sessNoProg=false;
-  adjustOpen=null; pickerFor=null; noteOpen=null;
+  adjustOpen=null; pickerFor=null; noteOpen=null; curLift=null; selSet=null; _planStamp=null;
   wkStart=0; if (wkTimerInt){ clearInterval(wkTimerInt); wkTimerInt=null; }
   stopRest(); clearDraft(); draftDay = dayKey(); lastEditAt = 0; savedSid = 0; savedSnap = "";
   if (!silent) toast("Entered numbers cleared.");
@@ -4084,7 +4093,7 @@ function plannedGroupSets(){
 let BODY = null, bodyLoading = false, bodyView = "front";
 function loadBody(){
   if (BODY || bodyLoading) return; bodyLoading = true;
-  fetch("bodymap.json").then(r=>r.ok?r.json():null).then(j=>{ BODY = j; bodyLoading = false; if (j && tab==="progress") render(); })
+  fetch("bodymap.json").then(r=>r.ok?r.json():null).then(j=>{ BODY = j; bodyLoading = false; if (!j) return; if (tab==="progress") render(); else if (tab==="train") softRender(); })
     .catch(()=>{ bodyLoading = false; });
 }
 const GROUP_SLUGS = { Quads:["quadriceps"], Hamstrings:["hamstring"], Glutes:["gluteal"], Chest:["chest"],
@@ -4362,7 +4371,7 @@ function setTab(t){
   }
   render();
 }
-function setWorkout(id){ workoutId=id; adjustOpen=null; pickerFor=null; saveDraft(); render(); }
+function setWorkout(id){ workoutId=id; curLift=null; selSet=null; adjustOpen=null; pickerFor=null; saveDraft(); render(); }
 
 function updateWeekBadge(){
   const k = weekKey(new Date().toISOString());
@@ -4387,6 +4396,7 @@ function render(){
   m.classList.toggle("ovl-steady", ovKey===lastOvKey && ovKey.indexOf("1")>=0);
   lastOvKey = ovKey;
   if (tab==="progress") setTimeout(animateArea, 30);
+  if (tab==="train") refreshSession();
 }
 
 function rowsFor(e, plan){
@@ -4562,7 +4572,7 @@ function renderTrain(){
       if (plans[e.id].mode==="add"||plans[e.id].mode==="addtime") readyCount++;
       if (plans[e.id].mode!=="capped" && plans[e.id].mode!=="off" && isStalled(e.id)) stallsRaw.push({id:e.id, name:e.name});
     }
-    _pc = _planCache[workoutId] = {plans, readyCount, stallsRaw};
+    _pc = _planCache[workoutId] = {plans, readyCount, stallsRaw, best:bestSets(exs)};
   }
   const plans = _pc.plans, readyCount = _pc.readyCount;
   const stalls = _pc.stallsRaw.filter(s=>!stallMutes.includes(s.id));
@@ -4619,72 +4629,59 @@ function renderTrain(){
     }
     acct += '</div>';
   }
-  // ===== Briefing card (primary) =====
-  let h = acct + '<div class="brief glass a">';
+  let h = acct;
+  const un = unseenCoachNote();
+  if (un) h += '<div class="panel a coachmsg"><div class="menusect">Coach feedback</div>'
+    +'<p class="tutp" style="color:var(--text)">'+esc(un.body)+'</p>'
+    +'<p class="statline">'+fmtDate(un.created_at)+' \u00B7 <button class="silink" onclick="markNotesSeen()">Got it</button></p></div>';
+  // ===== Hero: sets left, recovery, live muscle map =====
   const recSc = recToday();
   const status = recSc==null ? null : recSc>=67 ? {t:"READY", c:"ok"} : recSc>=34 ? {t:"STEADY", c:"warn"} : {t:"RECOVER FIRST", c:"bad"};
-  h += '<div class="kicker"><span class="pulse still"></span>Briefing \u00B7 '+esc(dayName)+' \u00B7 '+fmtDate(new Date().toISOString())+(programName?' \u00B7 '+esc(programName):'')
-    +(todayW ? (todayW!==workoutId ? ' \u00B7 switched' : ' \u00B7 scheduled') : ' \u00B7 rest day')+'</div>';
-  h += '<div class="briefrow">'
-    + '<div class="briefmain"><div class="btitle disp'+(w.label.length>12?" long":"")+'">'+esc(w.label)+'</div>'
-    + (w.tag && w.label.toUpperCase().indexOf(w.tag.toUpperCase())<0 ?'<div class="wtag">'+esc(w.tag)+'</div>':'')
-    + (status?'<div class="mstatus '+status.c+'">'+status.t+(avgWorkoutMins(workoutId)?' \u00B7 ~'+avgWorkoutMins(workoutId)+' MIN':'')+'</div>':'')
-    + '</div>'
-    + (auth&&whoopRec?readinessRing(whoopRec.recovery_score):'')
-    + '</div>';
+  if (!exs.some(e=>e.id===curLift)){
+    const open = exs.find(e=>rowsFor(e, plans[e.id]).some(x=>!(Number(x.r)>0))) || exs[0];
+    curLift = open ? open.id : null; selSet = null;
+  }
+  h += '<section class="shero a" id="shero"><div class="sherotop"><div class="sheromain">'
+    +'<div class="skick"><span>'+esc(w.label)+(todayW ? (todayW!==workoutId ? ', switched' : '') : ', rest day')+'</span><b class="num" id="wktimer" hidden></b>'
+    +'<button class="silink" onclick="document.getElementById(\'weekstrip\').scrollIntoView({block:\'center\'})">Change day</button></div>'
+    +'<h1 class="setsleft disp" id="setsleft" aria-live="polite"></h1></div>'
+    +(auth&&whoopRec?readinessRing(whoopRec.recovery_score):'')+'</div>'
+    +'<!--dl-->'+sessionBodyHtml()+'</section>';
+  const cur = exs.find(e=>e.id===curLift);
+  if (cur) h += renderLiftCard(cur, plans[cur.id]);
+  h += '<h2 class="sect disp a">Today\u2019s lifts</h2><div class="slist a">';
+  exs.forEach((e,n)=>{ h += '<button class="slift" id="sl_'+n+'" onclick="openLift(\''+e.id+'\')"'+(e.id===curLift?' aria-current="true"':'')+'>'
+    +'<span class="slmain"><b>'+esc(e.name)+'</b><span></span></span><span class="slcount num"></span></button>'; });
+  h += '</div>';
+  h += sessionNotesHtml();
+  // ===== Briefing =====
+  let brief = '<h2 class="sect disp a">Briefing</h2><div class="brief glass a">';
+  brief += '<div class="kicker"><span class="pulse still"></span>'+esc(dayName)+' \u00B7 '+fmtDate(new Date().toISOString())+(programName?' \u00B7 '+esc(programName):'')+'</div>'
+    + (status?'<div class="mstatus '+status.c+'">'+status.t+(avgWorkoutMins(workoutId)?' \u00B7 ~'+avgWorkoutMins(workoutId)+' MIN':'')+'</div>':'');
   const dl = deloadActive();
   if (dl){
-    h += '<p class="bcopy"><b>Deload week.</b> Loads are cut to ~50% across the board \u2014 same movements, easy effort, full recovery. Progression resumes next week. <button class="silink" onclick="skipDeload()">Skip this deload</button></p>';
+    h = h.replace('<!--dl-->', '<p class="bcopy"><b>Deload week.</b> Loads are cut to ~50% across the board \u2014 same movements, easy effort, full recovery. Progression resumes next week. <button class="silink" onclick="skipDeload()">Skip this deload</button></p>');
   } else if (todayW){
-    h += '<p class="bcopy">Plan is loaded. '+(readyCount
-      ? '<b>'+readyCount+' lift'+(readyCount>1?'s':'')+'</b> ready for more weight \u2014 targets are pre-set on every set below.'
-      : 'Beat your last numbers \u2014 every set below carries its target.')+'</p>';
+    brief += '<p class="bcopy">Plan is loaded. '+(readyCount
+      ? '<b>'+readyCount+' lift'+(readyCount>1?'s':'')+'</b> ready for more weight \u2014 the new weight is already on each set.'
+      : 'Beat your last numbers \u2014 every set carries its target.')+'</p>';
   } else if (!dl) {
-    h += '<p class="bcopy">Scheduled rest. Viewing <b>'+esc(w.label)+'</b> \u2014 log it if you\u2019re training anyway.</p>';
+    brief += '<p class="bcopy">Scheduled rest. Viewing <b>'+esc(w.label)+'</b> \u2014 log it if you\u2019re training anyway.</p>';
   }
-  h += insightsBlock();
-  h += '<div class="bmetrics">'
+  brief += insightsBlock();
+  brief += '<div class="bmetrics">'
     +'<div class="bm"><span class="v num">'+sessN+'/'+WEEK_TARGET+'</span><span class="l">This week</span></div>'
     +'<div class="bm"><span class="v num'+(readyCount?" hot":"")+'">'+(readyCount?"\u25B2 "+readyCount:"\u2013")+'</span><span class="l">To progress</span></div>'
     +'<div class="bm"><span class="v num'+(delta!==null&&curVol>0&&delta>=0?" up":"")+'">'+((delta===null||curVol===0)?"\u2013":(delta>=0?"+":"")+delta+"%")+'</span><span class="l">Vol pace wk/wk</span></div>'
     +'</div>';
-  h += '<button class="baction" onclick="fillAll()">Fill session to plan \u2192</button>';
   if (!wkStart){
     const avm = avgWorkoutMins(workoutId);
-    h += '<button class="silink wkbegin" onclick="beginWorkout()">\u23F1 Begin workout'+(avm?' \u2014 usually ~'+avm+' min':'')+'</button>';
-  } else {
-    h += '<div class="wkrunning"><span class="pulse"></span>Workout running \u00B7 <b class="num" id="wktimer">0:00</b></div>';
+    brief += '<button class="silink wkbegin" onclick="beginWorkout()">\u23F1 Begin workout'+(avm?' \u2014 usually ~'+avm+' min':'')+'</button>';
   }
-  h += '</div>';  // (workout pill row removed — the weekday strip below is the single switcher)
-
-  // ===== Stall warnings =====
-  if (stalls.length){
-    h += '<div class="warnstrip a">';
-    for (const s of stalls.slice(0,2))
-      h += '<div class="warncard"><div class="eyebrow">Stall detected</div><div class="big">'+esc(s.name)+'</div>'
-        +'<div class="small">Same load \u00D73 sessions \u2014 add a set or extend rest.</div>'
-        +'<button class="mutebtn" onclick="muteStall(\''+s.id+'\')">Mute this lift</button></div>';
-    h += '</div>';
-  }
+  brief += '</div>';  // (workout pill row removed — the weekday strip below is the single switcher)
 
   // ===== Schedule strip =====
-  h += '<button class="silink" onclick="toggleActivity()">+ Log an activity instead (yoga, cardio\u2026)</button>';
-  if (whoopRec && whoopRec.recovery_score!=null){
-    const sc = Math.round(whoopRec.recovery_score);
-    h += '<div class="panel a whooprow"><span class="recdot '+recBand(sc)+'"></span><span class="rectext"><b class="num">'+sc+'%</b> recovery'
-      +(whoopRec.hrv?' \u00B7 HRV <b class="num">'+Math.round(whoopRec.hrv)+'</b>':'')
-      +(whoopRec.sleep_hours?' \u00B7 sleep <b class="num">'+whoopRec.sleep_hours+'h</b>':'')+'</span>'
-      +(recAdvice()?'<span class="recnote">'+esc(recAdvice().copy)+'</span>':'')
-      +'</div>';
-  }
-  {
-    const un = unseenCoachNote();
-    if (un){
-      h += '<div class="panel a coachmsg"><div class="menusect">Coach feedback</div>'
-        +'<p class="tutp" style="color:var(--text)">'+esc(un.body)+'</p>'
-        +'<p class="statline">'+fmtDate(un.created_at)+' \u00B7 <button class="silink" onclick="markNotesSeen()">Got it</button></p></div>';
-    }
-  }
+  h += '<div id="weekstrip">';
   if (rotationOn) h += rotationStrip();
   else {
   h += '<h2 class="sect disp a">Week</h2><div class="sched a">';
@@ -4704,83 +4701,33 @@ function renderTrain(){
   }
   h += '</div>';
   }
+  h += '</div>' + brief;
+  // ===== Stall warnings =====
+  if (stalls.length){
+    h += '<div class="warnstrip a">';
+    for (const s of stalls.slice(0,2))
+      h += '<div class="warncard"><div class="eyebrow">Stall detected</div><div class="big">'+esc(s.name)+'</div>'
+        +'<div class="small">Same load \u00D73 sessions \u2014 add a set or extend rest.</div>'
+        +'<button class="mutebtn" onclick="muteStall(\''+s.id+'\')">Mute this lift</button></div>';
+    h += '</div>';
+  }
 
-  // ===== Exercise cards =====
-  h += '<h2 class="sect disp a">'+esc(w.label)+'</h2><div class="exlist">';
-  exs.forEach((e,i)=>{
-    const plan = plans[e.id];
-    const rows = rowsFor(e, plan);
-    const full = rows.every(s=>Number(s.r)>0);
-    h += '<div class="exc a'+(full?" full":"")+'" id="row_'+e.id+'" style="animation-delay:'+(Math.min(i,8)*22)+'ms">';
-    const presId = e.subOf ? e.subOf.id : e.id;
-    h += '<div class="exhead"><span class="exidx num">'+(full?"\u2713":i+1)+'</span>'
-      +'<button class="exnamebtn" onclick="openPicker(\''+presId+'\')" aria-label="swap '+esc(e.name)+'">'
-      +'<h3 class="exname disp">'+esc(e.name)+' <span class="swapic">\u21C4</span></h3>'
-      +(e.subOf?'<span class="subnote">sub for '+esc(e.subOf.name)+'</span>':'')
-      +'<span class="exrx num">'+e.sets+' \u00D7 '+rngTxt(e)+' '+(e.unit==="sec"?"sec":"reps")+(policyOf(e)!=="double"&&policyOf(e)!=="time"||(policyOf(e)==="time"&&e.unit!=="sec")?' \u00B7 '+policyOf(e):'')+'</span>'
-      +'</button>'
-      +(e.bw?'':'<button class="notebtn" onclick="openPlatesFor(\''+e.id+'\')" aria-label="plates for '+esc(e.name)+'"><svg width="17" height="11" viewBox="0 0 22 12" fill="currentColor"><rect x="0" y="3" width="2.5" height="6" rx="1"/><rect x="3.5" y="1" width="3" height="10" rx="1"/><rect x="15.5" y="1" width="3" height="10" rx="1"/><rect x="19.5" y="3" width="2.5" height="6" rx="1"/><rect x="6.5" y="5" width="9" height="2" rx="1"/></svg></button>')
-      +'<button class="notebtn'+((noteDrafts[e.id]&&noteDrafts[e.id].trim())||noteOpen===e.id?" on":"")+'" onclick="toggleNote(\''+e.id+'\')" aria-label="note for '+esc(e.name)+'">\u270E</button>'
-      +(explanText(e, plan) ? '<span class="explan num'+((plan.mode==="add"||plan.mode==="addtime")?" hot":"")+'">'+explanText(e, plan)+'</span>' : '')+'</div>';
-    if (e.note) h += '<button class="exnote2'+(noteExp[e.id]?" open":"")+'" onclick="toggleExNote(\''+e.id+'\')" aria-expanded="'+!!noteExp[e.id]+'">'+esc(e.note)+'</button>';
-    // coach box
-    const adv = null;   // recovery advice lives once in the recovery panel, not on every lift
-    const excl = sessNoProg || !!noProgDraft[e.id];
-    h += '<div class="coach'+((plan.mode==="add"||plan.mode==="addtime")?" add":plan.mode==="deload"?" dl":plan.mode==="capped"?" cap":"")+(adv?" rec"+adv.lvl:"")+'"><span class="coachlbl">Coach</span>'
-      +'<span class="tchip">'+coachChip(plan)+'</span>'
-      +(adv?'<span class="tchip rec '+adv.lvl+'">'+adv.chip+'</span>':'')
-      +'<p class="coachcopy">'+esc(coachCopy(e, plan))+'</p>'+(adv?'<p class="coachrec '+adv.lvl+'">'+esc(adv.copy)+'</p>':'')+'';
-    if (noteOpen===e.id)
-      h += '<input class="exnoteinput" placeholder="Note \u2014 e.g. knee tweaked on set 2" value="'+esc(noteDrafts[e.id]||"")+'" onchange="setNoteDraft(\''+e.id+'\',this.value)">';
-    if (plan.last) h += '<p class="lastline num">Last: '+plan.last.sets.map(s=>(e.bw? s.r : s.w+"\u00D7"+s.r)+(s.e?' @'+effShow(s.e):'')).join(", ")+' ('+fmtDate(plan.last.date)+')</p>';
-    if (sessNoProg) h += '<p class="npline on">Not counting toward progression \u00B7 whole session</p>';
-    else h += '<button class="npbtn'+(excl?" on":"")+'" onclick="toggleNoProg(\''+e.id+'\')" aria-pressed="'+excl+'">'
-      +(excl ? 'Not counting toward progression \u00B7 undo' : 'Don\u2019t count this toward progression')+'</button>';
-    h += '</div>';
-    // set rows: always open
-    h += '<div class="adjinner" style="padding-top:12px">';
-    rows.forEach((row,si)=>{
-      const st = row.t || "";
-      h += '<div class="setrow'+(e.bw?" bwrow":"")+(si>=e.sets?" rm":"")+(st?" t"+st:"")+'">'
-        + '<button class="setlbl'+(st?" tagged":"")+'" onclick="cycleSetType(\''+e.id+'\','+si+')" aria-label="set '+(si+1)+' type: '+(setTypeLabel(st)||"working")+'">'
-        + (setTypeLabel(st) || ("Set "+(si+1))) + '</button>'
-        + (e.bw ? '' : stepper(e.id,si,"w",row.w,(e.inc||INC||5)))
-        + stepper(e.id,si,"r",row.r,(e.unit==="sec"?5:1),e.unit)
-        + (si>=e.sets ? '<button class="rmset" onclick="removeSet(\''+e.id+'\','+si+')" aria-label="remove set '+(si+1)+'">\u2715</button>' : '')
-        +'</div>';
-    });
-    if (!e.bw && plan.sets && rows.every(s=>s.w===""))
-      h += '<button class="prefillbtn" onclick="prefillPlan(\''+e.id+'\')">Prefill '+plan.sets[0].w+' lb</button>';
-    if ((rpeOn || e.rpeCap || PROG_RPECAP) && rows.length){
-      const capV = e.rpeCap || PROG_RPECAP;
-      h += '<div class="rpestrip"><span class="rpelbl">'+effName()+'</span>';
-      rows.forEach((row,si)=>{
-        const v = row.e || "";
-        h += '<button class="rpec'+(v?" set":"")+(v && capV && Number(v)>capV?" over":"")+'" onclick="cycleRpe(\''+e.id+'\','+si+')" aria-label="'+effName()+' for set '+(si+1)+'">'
-          +'<span class="rn num">'+(si+1)+'</span><span class="rv num">'+(v?effShow(v):"\u2013")+'</span></button>';
-      });
-      h += '</div>';
-      if (capV) h += '<p class="capline">Effort cap '+effPhrase(capV)+' \u00B7 harder than that and the weight holds</p>';
-    }
-    if (rows.length<6) h += '<button class="addset" onclick="addSet(\''+e.id+'\')">+ Add set</button>';
-    if (i===0) h += '<p class="typehint">Tap a set label to mark it <b>Warm</b> or <b>Drop</b>.</p>';
-    h += '</div>';
-    h += '</div>';
-  });
-  h += '</div>';
-
-  // ===== Session note =====
-  h += '<div class="panel a" style="margin-top:12px"><h2 class="sect disp" style="margin:0 0 8px">Session notes</h2>'
-    +'<textarea class="sessnote" placeholder="How did it go? Anything your coach should see?" onchange="setSessNote(this.value)">'+esc(sessionNote)+'</textarea>'
-    +'<button class="npbtn sess'+(sessNoProg?" on":"")+'" onclick="toggleSessNoProg()" aria-pressed="'+sessNoProg+'">'
-    +(sessNoProg ? 'Whole session kept out of progression \u00B7 undo' : 'Bad day or injury? Keep this whole session out of progression')+'</button></div>';
+  h += '<button class="silink" onclick="toggleActivity()">+ Log an activity instead (yoga, cardio\u2026)</button>';
+  if (whoopRec && whoopRec.recovery_score!=null){
+    const sc = Math.round(whoopRec.recovery_score);
+    h += '<div class="panel a whooprow"><span class="recdot '+recBand(sc)+'"></span><span class="rectext"><b class="num">'+sc+'%</b> recovery'
+      +(whoopRec.hrv?' \u00B7 HRV <b class="num">'+Math.round(whoopRec.hrv)+'</b>':'')
+      +(whoopRec.sleep_hours?' \u00B7 sleep <b class="num">'+whoopRec.sleep_hours+'h</b>':'')+'</span>'
+      +(recAdvice()?'<span class="recnote">'+esc(recAdvice().copy)+'</span>':'')
+      +'</div>';
+  }
   // ===== Save bar =====
   const t = sessionTally(w);
   h += '<div class="savebar"><div class="savein">'
     +'<button id="restchip" class="restchip" style="display:none" onclick="stopRest()"></button>'
     +'<button id="restplus" class="restchip plus" style="display:none" onclick="restEnd+=30000;tickRest()">+30s</button>'
     +'<div class="tally num" id="sesslive"><b>'+t.sets+'/'+t.total+'</b> sets \u00B7 <b>'+(t.vol>=1000?(t.vol/1000).toFixed(1)+"k":t.vol)+'</b> lb</div>'
-    +'<button class="savebtn'+(t.sets?"":" idle")+'" onclick="saveSession()" aria-label="Save '+esc(w.label)+'">'+(w.label.length>12?"Save workout":"Save "+esc(w.label))+'</button>'
+    +'<button class="savebtn'+(t.sets?"":" idle")+'" onclick="saveSession()" aria-label="Save '+esc(w.label)+'">Save</button>'
     +'</div></div>';
   if (pickerFor) h += renderPicker(pickerFor);
   return h;
@@ -4818,7 +4765,7 @@ function pickLift(presId, name){
   if (oldEff) delete values[oldEff.id];
   const pres = WORKOUTS[workoutId].exercises.find(x=>x.id===presId);
   if (pres && slug(name)===pres.id) delete subs[k]; else subs[k] = name;
-  pickerFor = null;
+  pickerFor = null; curLift = slug(name); selSet = null;
   saveDraft();
   render();
 }
@@ -4836,13 +4783,197 @@ function sessionTally(w){
   return {sets:done, total, vol:Math.round(vol)};
 }
 
-function stepper(exId,i,f,val,step,unit){
-  const id = exId+"_"+i+"_"+f;
-  const ph = f==="w" ? "weight" : (unit==="sec" ? "sec" : "reps");
-  return '<span class="stepper">'
-    + '<button onclick="bump(\''+exId+'\','+i+',\''+f+'\',-'+step+')" aria-label="decrease '+ph+'">\u2212</button>'
-    + '<input id="'+id+'" inputmode="decimal" placeholder="'+ph+'" value="'+esc(val)+'" aria-label="'+ph+'" onchange="typed(\''+exId+'\','+i+',\''+f+'\',this.value)">'
-    + '<button onclick="bump(\''+exId+'\','+i+',\''+f+'\','+step+')" aria-label="increase '+ph+'">+</button></span>';
+// ================= Session screen: one lift on the card, tap a set to log it =================
+// What a set shows before it is logged: typed value, else the plan, else the set before it.
+function setTargets(e, plan, rows){
+  const out = []; let prevW = "";
+  rows.forEach((x,i)=>{
+    const p = plan.sets && plan.sets[i];
+    out.push({
+      done: Number(x.r)>0,
+      w: x.w!=="" && x.w!=null ? String(x.w) : (x.t || e.bw) ? "" : p ? String(p.w||"") : prevW,
+      r: Number(x.r)>0 ? String(x.r) : String((!x.t && p && p.r) || e.min || 1)
+    });
+    if (!x.t) prevW = out[i].w;
+  });
+  return out;
+}
+// Best set per lift before this session, by weight then reps (same rule as the PR card).
+function bestSets(exs){
+  const best = {};
+  for (const e of exs) for (const s of sessions){
+    if (s.deload || s.id===savedSid) continue;
+    for (const x of workSets(s.entries && s.entries[e.id])) if (x.r>0 && beats(x, best[e.id])) best[e.id] = {w:x.w||0, r:x.r};
+  }
+  return best;
+}
+function beats(a, b){ return !b || (a.w||0)>(b.w||0) || ((a.w||0)===(b.w||0) && a.r>b.r); }
+function liftGroup(e){ return CAT_GROUP[e.cat] || groupOf(e.id); }
+function curSetIdx(rows){
+  if (selSet!==null && selSet<rows.length) return selSet;
+  const n = rows.findIndex(x=>!(Number(x.r)>0));
+  return n<0 ? 0 : n;
+}
+function sessionBodyHtml(){
+  if (!BODY){ loadBody(); return '<div class="sbody"></div>'; }
+  const d = BODY[bodySex()] || BODY.male, groups = Object.keys(GROUP_SLUGS), slugG = {};
+  groups.forEach((g,n)=>GROUP_SLUGS[g].forEach(x=>{ slugG[x]=n; }));
+  const grad = (id,a,b)=>'<linearGradient id="'+id+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0"'+a+'/><stop offset="1"'+b+'/></linearGradient>';
+  let h = '<div class="sbody" id="sbody" role="img"><svg class="sdefs" width="0" height="0" aria-hidden="true"><defs>'
+    + grad("sbx",' stop-color="#55585e"',' stop-color="#222427"') + groups.map((g,n)=>grad("sb"+n,"","")).join("") + '</defs></svg>';
+  for (const v of ["front","back"])
+    h += '<svg viewBox="'+d[v].vb.join(" ")+'" aria-hidden="true">'+Object.entries(d[v].p).map(([k,ps])=>
+      '<g fill="url(#sb'+(k in slugG ? slugG[k] : "x")+')"'+(k in slugG ? ' data-g="'+slugG[k]+'"' : '')+'>'+ps.map(q=>'<path d="'+q+'"/>').join("")+'</g>').join("")+'</svg>';
+  return h+'</div>';
+}
+function sessionNotesHtml(){
+  return '<div class="panel a" style="margin-top:12px"><h2 class="sect disp" style="margin:0 0 8px">Session notes</h2>'
+    +'<textarea class="sessnote" placeholder="How did it go? Anything your coach should see?" onchange="setSessNote(this.value)">'+esc(sessionNote)+'</textarea>'
+    +'<button class="npbtn sess'+(sessNoProg?" on":"")+'" onclick="toggleSessNoProg()" aria-pressed="'+sessNoProg+'">'
+    +(sessNoProg ? 'Whole session kept out of progression \u00B7 undo' : 'Bad day or injury? Keep this whole session out of progression')+'</button></div>';
+}
+// Static parts of the card; refreshSession() fills in every number.
+function renderLiftCard(e, plan){
+  const rows = rowsFor(e, plan);
+  const presId = e.subOf ? e.subOf.id : e.id, unit = e.unit==="sec" ? "sec" : "reps";
+  const excl = sessNoProg || !!noProgDraft[e.id];
+  let h = '<section class="exc a" id="liftcard" aria-label="Current lift"><div class="exhead">'
+    +'<button class="exnamebtn" onclick="openPicker(\''+presId+'\')" aria-label="swap '+esc(e.name)+'">'
+    +'<h2 class="exname disp">'+esc(e.name)+' <span class="swapic">\u21C4</span></h2>'
+    +(e.subOf?'<span class="subnote">sub for '+esc(e.subOf.name)+'</span>':'')
+    +'<span class="exrx num">'+e.sets+' \u00D7 '+rngTxt(e)+' '+unit+(policyOf(e)!=="double"&&policyOf(e)!=="time"||(policyOf(e)==="time"&&e.unit!=="sec")?' \u00B7 '+policyOf(e):'')+'</span></button>'
+    +(e.bw?'':'<button class="notebtn" onclick="openPlatesFor(\''+e.id+'\')" aria-label="plates for '+esc(e.name)+'"><svg width="17" height="11" viewBox="0 0 22 12" fill="currentColor"><rect x="0" y="3" width="2.5" height="6" rx="1"/><rect x="3.5" y="1" width="3" height="10" rx="1"/><rect x="15.5" y="1" width="3" height="10" rx="1"/><rect x="19.5" y="3" width="2.5" height="6" rx="1"/><rect x="6.5" y="5" width="9" height="2" rx="1"/></svg></button>')
+    +'<button class="notebtn'+((noteDrafts[e.id]&&noteDrafts[e.id].trim())||noteOpen===e.id?" on":"")+'" onclick="toggleNote(\''+e.id+'\')" aria-label="note for '+esc(e.name)+'">\u270E</button></div>';
+  if (noteOpen===e.id)
+    h += '<input class="exnoteinput" placeholder="Note, e.g. knee tweaked on set 2" value="'+esc(noteDrafts[e.id]||"")+'" onchange="setNoteDraft(\''+e.id+'\',this.value)">';
+  if (e.note) h += '<button class="exnote2'+(noteExp[e.id]?" open":"")+'" onclick="toggleExNote(\''+e.id+'\')" aria-expanded="'+!!noteExp[e.id]+'">'+esc(e.note)+'</button>';
+  const ls = plan.last ? plan.last.sets : null, sameW = ls && ls.every(x=>(x.w||0)===(ls[0].w||0));
+  h += '<div class="lvt num"><div><span class="lvl">Last time'+(ls?', '+fmtDate(plan.last.date):'')+'</span>'
+    +(!ls ? '<b>First time</b><span>Set a baseline</span>'
+      : '<b>'+(e.bw||!(ls[0].w>0)&&sameW ? 'Bodyweight' : Math.max(...ls.map(x=>x.w||0))+' lb')+'</b><span>'
+        +ls.map(x=>(sameW?'':(x.w||0)+'\u00D7')+x.r+(x.e?' @'+effShow(x.e):'')).join(", ")+' '+unit+'</span>')
+    +'</div><div><span class="lvl">Today</span><b id="lvtoday"></b><span id="lvbest"></span></div></div>';
+  h += '<div class="spills">'+rows.map((x,i)=>'<button class="spill" onclick="tapSet('+i+')"><b class="num"></b><span class="num"></span></button>').join("")+'</div>';
+  h += '<div class="sedit'+(e.bw?" one":"")+'">'
+    +(e.bw?'':'<div><label for="edit_w">Weight, lb</label>'+stepper("w",e.inc||INC||5,"weight")+'</div>')
+    +'<div><label for="edit_r" id="repslbl"></label>'+stepper("r",e.unit==="sec"?5:1,unit)+'</div></div>';
+  h += '<div class="sacts"><button class="sact" id="sundo" onclick="undoSet()"></button><button class="sact" id="sadj" onclick="selSet=null;refreshSession()"></button>'
+    +'<button class="sact go" id="snext"></button><span id="shint">Tap a set when you finish it.</span></div>';
+  if ((rpeOn || e.rpeCap || PROG_RPECAP) && rows.length){
+    const capV = e.rpeCap || PROG_RPECAP;
+    h += '<div class="rpestrip"><span class="rpelbl">'+effName()+'</span>';
+    rows.forEach((x,i)=>{ const v = x.e || "";
+      h += '<button class="rpec'+(v?" set":"")+(v && capV && Number(v)>capV?" over":"")+'" onclick="cycleRpe(\''+e.id+'\','+i+')" aria-label="'+effName()+' for set '+(i+1)+'">'
+        +'<span class="rn num">'+(i+1)+'</span><span class="rv num">'+(v?effShow(v):"\u2013")+'</span></button>'; });
+    h += '</div>'+(capV ? '<p class="capline">Effort cap '+effPhrase(capV)+' \u00B7 harder than that and the weight holds</p>' : '');
+  }
+  h += '<div class="coach'+((plan.mode==="add"||plan.mode==="addtime")?" add":plan.mode==="deload"?" dl":plan.mode==="capped"?" cap":"")+'">'
+    +'<span class="tchip">'+coachChip(plan)+'</span><p class="coachcopy">'+esc(coachCopy(e, plan))+'</p>'
+    +(sessNoProg ? '<p class="npline on">Not counting toward progression \u00B7 whole session</p>'
+      : '<button class="npbtn'+(excl?" on":"")+'" onclick="toggleNoProg(\''+e.id+'\')" aria-pressed="'+excl+'">'+(excl ? 'Not counting toward progression \u00B7 undo' : 'Don\u2019t count this toward progression')+'</button>')+'</div>';
+  h += '<div class="sacts more">'+(rows.length<6 ? '<button class="sact" onclick="addSet(\''+e.id+'\')">+ Add set</button>' : '')
+    +'<button class="sact" id="stype" onclick="cycleSetType(\''+e.id+'\',selIdx())"></button>'
+    +'<button class="sact rm" id="srm" onclick="removeSet(\''+e.id+'\',selIdx())"></button>'+'</div>';
+  return h+'</section>';
+}
+function stepper(f,step,name){
+  return '<span class="stepper"><button onclick="stepSet(\''+f+'\',-'+step+')" aria-label="decrease '+name+'">\u2212</button>'
+    +'<input id="edit_'+f+'" inputmode="decimal" autocomplete="off" onchange="typed(curLift,selIdx(),\''+f+'\',this.value)">'
+    +'<button onclick="stepSet(\''+f+'\','+step+')" aria-label="increase '+name+'">+</button></span>';
+}
+function selIdx(){ const e = findEx(curLift); return curSetIdx(rowsFor(e, planFor(e))); }
+function stepSet(f,d){
+  const e = findEx(curLift), plan = planFor(e), rows = rowsFor(e, plan), i = curSetIdx(rows);
+  typed(curLift, i, f, String(Math.max(0, (Number(setTargets(e, plan, rows)[i][f])||0)+d)));
+}
+function tapSet(i){
+  const e = findEx(curLift), plan = planFor(e), rows = rowsFor(e, plan), t = setTargets(e, plan, rows)[i];
+  if (t.done){ selSet = i; refreshSession(); return; }
+  // a plan with weight 0 is a bodyweight lift; otherwise never guess a load
+  if (!e.bw && t.w==="" && (rows[i].t || !plan.sets)){
+    selSet = i; refreshSession();
+    toast(rows[i].t ? "Enter the weight for this "+setTypeLabel(rows[i].t).toLowerCase()+" set first." : "No history yet. Enter the weight, then tap the set. Use 0 for bodyweight.");
+    const w = document.getElementById("edit_w"); if (w) w.focus();
+    return;
+  }
+  typed(curLift, i, "r", t.r);
+}
+function undoSet(){
+  const i = selIdx();
+  typed(curLift, i, "r", "");
+  if (lastLogged===curLift+":"+i) stopRest();
+}
+function openLift(id){
+  curLift = id; selSet = null; render();
+  const el = document.getElementById("shero"); if (el) el.scrollIntoView({block:"start"});
+}
+// Fills every number on the session screen in place, so a tap never rebuilds the button under the finger.
+function refreshSession(flash){
+  const $ = id=>document.getElementById(id), W = WORKOUTS[workoutId];
+  if (!W || !$("setsleft")) return;
+  const exs = effEx(workoutId), t = sessionTally(W), left = t.total-t.sets, muscle = {};
+  const show = (el,txt)=>{ el.hidden = !txt; if (txt) el.textContent = txt; };
+  $("setsleft").textContent = !left ? "All sets done." : left+(left===1?" set left.":" sets left.");
+  let next = null;
+  exs.forEach((e,n)=>{
+    const plan = planFor(e), rows = rowsFor(e, plan), d = rows.filter(x=>Number(x.r)>0).length, g = liftGroup(e);
+    const m = muscle[g] = muscle[g] || {d:0,n:0}; const work = rows.filter(x=>x.t!=="w"); m.n += work.length; m.d += work.filter(x=>Number(x.r)>0).length;
+    if (d<rows.length && !next && e.id!==curLift) next = e;
+    const el = $("sl_"+n); if (!el) return;
+    const tw = setTargets(e, plan, rows).find((x,i)=>!rows[i].t) || {};
+    el.classList.toggle("full", d===rows.length);
+    el.querySelector(".slmain span").textContent = (g==="Other"?"":g+", ")+(Number(tw.w)>0 ? tw.w+" lb" : rngTxt(e)+" "+(e.unit==="sec"?"sec":"reps"));
+    el.querySelector(".slcount").textContent = d===rows.length ? "Done" : d+" / "+rows.length;
+  });
+  paintBody(muscle, flash);
+  const e = exs.find(x=>x.id===curLift); if (!e || !$("liftcard")) return;
+  const plan = planFor(e), rows = rowsFor(e, plan), tg = setTargets(e, plan, rows), si = curSetIdx(rows), nx = tg.findIndex(x=>!x.done), all = nx<0;
+  $("liftcard").classList.toggle("full", all);
+  document.querySelectorAll(".spill").forEach((b,i)=>{
+    const x = tg[i], type = setTypeLabel(rows[i].t); if (!x) return;
+    b.className = "spill"+(x.done?" done":i===nx?" next":"")+(i===si?" sel":"");
+    b.children[0].textContent = x.r;
+    b.children[1].textContent = type || (!x.done ? "Set "+(i+1) : Number(x.w)>0 ? x.w+(rows.length<5?" lb":"") : "Done");
+    b.setAttribute("aria-label", "Set "+(i+1)+(type?" "+type:"")+", "+x.r+" "+unitTxt(e)+(Number(x.w)>0?" at "+x.w+" pounds":"")+", "+(x.done?"logged, tap to edit":"tap to log"));
+  });
+  const ref = tg[all ? si : nx], lastW = plan.last ? Math.max(...plan.last.sets.map(x=>x.w||0)) : 0, diff = Math.round((Number(ref.w)-lastW)*100)/100;
+  $("lvtoday").textContent = Number(ref.w)>0 ? ref.w+" lb" : plan.sets || e.bw ? "Bodyweight" : "Enter weight";
+  if (Number(ref.w)>0 && lastW>0 && diff){ const d = document.createElement("i"); d.textContent = (diff>0?" +":" \u2212")+Math.abs(diff); $("lvtoday").appendChild(d); }
+  const old = _planCache[workoutId] && _planCache[workoutId].best[e.id];
+  const now = workSets(rows).filter(x=>Number(x.r)>0).map(x=>({w:Number(x.w)||0,r:Number(x.r)})).reduce((a,x)=>beats(x,a)?x:a, null);
+  const pr = old && now && !deloadActive() && beats(now, old), b = pr ? now : old;
+  $("lvbest").textContent = !b ? "" : (pr?"New best: ":"Best: ")+(b.w>0 ? b.w+" \u00D7 "+b.r : b.r+" "+unitTxt(e));
+  $("lvbest").className = pr ? "pr" : "";
+  if ($("edit_w")) $("edit_w").value = tg[si].w;
+  $("edit_r").value = tg[si].r;
+  $("repslbl").textContent = (e.unit==="sec"?"Seconds":"Reps")+", set "+(si+1);
+  show($("sundo"), tg[si].done && "Undo set "+(si+1));
+  show($("sadj"), tg[si].done && !all && "Adjust set "+(nx+1));
+  show($("snext"), all && next && "Next: "+next.name);
+  if (all && next) $("snext").onclick = ()=>openLift(next.id);
+  $("shint").hidden = tg[si].done;
+  $("stype").textContent = "Set "+(si+1)+": "+(setTypeLabel(rows[si].t)||"Working");
+  $("stype").className = "sact t"+(rows[si].t||"");
+  show($("srm"), si>=e.sets && "Remove set "+(si+1));
+}
+let _flashT = null;
+function paintBody(muscle, flash){
+  const box = document.getElementById("sbody"); if (!box) return;
+  const ac = getComputedStyle(document.body).getPropertyValue("--accent-rgb").split(",").map(Number);
+  const mix = (a,b,t)=>"rgb("+a.map((v,i)=>Math.round(v+(b[i]-v)*t)).join(",")+")", white=[255,255,255], black=[0,0,0];
+  const e = findEx(curLift), curG = e && liftGroup(e), said = [];
+  Object.keys(GROUP_SLUGS).forEach((g,n)=>{
+    const m = muscle[g], k = m && m.d ? .35+.65*m.d/m.n : 0;
+    if (m) said.push(g+" "+m.d+" of "+m.n+" sets");
+    const hi = ac.map(v=>v+(255-v)*.22), lo = ac.map(v=>v*.78);
+    const stops = document.getElementById("sb"+n).children;
+    stops[0].style.stopColor = flash===g ? mix(ac,white,.85) : m ? mix([196,201,208],hi,k) : "#70747b";
+    stops[1].style.stopColor = flash===g ? mix(ac,white,.35) : m ? mix([82,86,93],lo,k) : "#2c2e32";
+    box.querySelectorAll('[data-g="'+n+'"]').forEach(el=>el.classList.toggle("cur", g===curG));
+  });
+  box.setAttribute("aria-label", "Muscles today: "+said.join(", "));
+  clearTimeout(_flashT);
+  if (flash) _flashT = setTimeout(()=>paintBody(muscle), 380);
 }
 function ensureRows(exId){
   if (!values[exId]){
@@ -4861,35 +4992,31 @@ function cycleSetType(exId,i){
   saveDraft();
   liveTally(); render();
 }
-function bump(exId,i,f,d){
-  ensureRows(exId);
-  const cur = Number(values[exId][i][f])||0;
-  values[exId][i][f] = String(Math.max(0,cur+d));
-  if (f==="r" && cur===0 && Number(values[exId][i][f])>0){ haptic("set"); startRest(exId); if (!wkStart){ wkStart = Date.now(); saveDraft(); startWkTick(); } }
-  saveDraft();
-  const inp = document.getElementById(exId+"_"+i+"_"+f);
-  if (inp) inp.value = values[exId][i][f];
-  liveTally(); refreshCard(exId);
-}
 function typed(exId,i,f,v){
   ensureRows(exId);
-  const prev = Number(values[exId][i][f])||0;
-  values[exId][i][f] = /^\d*\.?\d*$/.test(v) ? v : "";
-  if (f==="r" && prev===0 && Number(values[exId][i][f])>0){ haptic("set"); startRest(exId); if (!wkStart){ wkStart = Date.now(); saveDraft(); startWkTick(); } }
-  saveDraft();
-  liveTally(); refreshCard(exId);
-}
-function refreshCard(exId){
-  const el = document.getElementById("row_"+exId); if (!el) return;
-  const rows = values[exId] || [];
-  const e = findEx(exId);
-  const full = rows.length && rows.every(s=>Number(s.r)>0);
-  el.classList.toggle("full", !!full);
+  const e = findEx(exId), rows = values[exId], row = rows[i], tg = setTargets(e, planFor(e), rows), was = Number(row.r)>0;
+  v = String(v).trim().replace(",",".");
+  if (!/^(\d+\.?\d*|\.\d+)?$/.test(v)) v = "";
+  if (f==="w"){
+    if (v==="" && was){ refreshSession(); return; }   // never blank the weight of a logged set
+    // sets still to do that showed the same weight follow along
+    rows.forEach((x,j)=>{ if (j!==i && !tg[j].done && (x.t||"")===(row.t||"") && tg[j].w===tg[i].w) x.w = v; });
+  } else if (!was && Number(v)>0 && row.w==="") row.w = tg[i].w;
+  row[f] = v;
+  const logged = !was && Number(row.r)>0;
+  if (f==="r") selSet = logged || was && Number(v)>0 ? i : null;
+  if (logged){
+    haptic("set"); lastLogged = exId+":"+i; startRest(exId);
+    if (!wkStart){ wkStart = Date.now(); startWkTick(); }
+  }
+  saveDraft(); liveTally();
+  refreshSession(logged && !matchMedia("(prefers-reduced-motion:reduce)").matches ? liftGroup(e) : null);
 }
 function liveTally(){
   const el = document.getElementById("sesslive"); if (!el) return;
   const t = sessionTally(WORKOUTS[workoutId]);
   el.innerHTML = "<b>"+t.sets+"/"+t.total+"</b> sets \u00B7 <b>"+(t.vol>=1000?(t.vol/1000).toFixed(1)+"k":t.vol)+"</b> lb";
+  const b = document.querySelector(".savebtn"); if (b) b.classList.toggle("idle", !t.sets);
 }
 function startRest(exId){
   const e = findEx(exId);
@@ -4952,28 +5079,16 @@ function tickRest(){
   if (!el) return;
   el.style.display = "";
   el.className = "restchip";
-  el.textContent = "REST "+Math.floor(left/60)+":"+String(left%60).padStart(2,"0")+" \u00B7 tap to skip";
+  el.textContent = "Rest "+Math.floor(left/60)+":"+String(left%60).padStart(2,"0")+" \u00B7 skip";
   const p = document.getElementById("restplus");
   if (p) p.style.display = "";
 }
 function toggleNote(exId){ noteOpen = noteOpen===exId ? null : exId; render(); }
-function prefillPlan(exId){
-  ensureRows(exId);
-  const e = findEx(exId);
-  const plan = planFor(e);
-  if (!plan.sets) return;
-  const old = values[exId] || [];
-  const rows = plan.sets.map((s,i)=>Object.assign({r:""}, old[i]||{}, {w:String(s.w)}));
-  for (let i=plan.sets.length; i<old.length; i++) rows.push(old[i]);   // extra sets already added stay
-  values[exId] = rows;
-  saveDraft();
-  render();
-}
 function removeSet(exId, i){
   ensureRows(exId);
   const e = findEx(exId);
   if (i < e.sets || i >= values[exId].length) return; // core sets can't be removed
-  values[exId].splice(i,1);
+  values[exId].splice(i,1); selSet = null;
   saveDraft();
   liveTally();
   render();
@@ -4981,27 +5096,10 @@ function removeSet(exId, i){
 function addSet(exId){
   ensureRows(exId);
   if (values[exId].length >= 6) return;
-  values[exId].push({w:"",r:""});
+  values[exId].push({w:"",r:""}); selSet = null;
   saveDraft();
   render();
 }
-function fillAll(){
-  let filled=0;
-  for (const e of effEx(workoutId)){
-    if (e.bw) continue;
-    const plan = planFor(e);
-    if (!plan.sets) continue;
-    const old = values[e.id] || [];
-    const rows = plan.sets.map((s,i)=>{ const o = Object.assign({w:"", r:""}, old[i]||{}); if (o.w==="" || o.w==null) o.w = String(s.w); return o; });
-    for (let i=plan.sets.length; i<old.length; i++) rows.push(old[i]);
-    values[e.id] = rows;
-    filled++;
-  }
-  saveDraft();
-  toast(filled ? "Weights loaded \u2014 enter reps as you finish each set." : "No history yet \u2014 set baselines first.");
-  render();
-}
-
 // The entries the current screen would save, in exactly the shape saveSession stores them.
 function entriesNow(){
   const out = {};

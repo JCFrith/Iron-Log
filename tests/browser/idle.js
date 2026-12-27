@@ -14,7 +14,7 @@ await p.goto('http://localhost:8765/index.html');
 await p.evaluate(uid=>{localStorage.setItem('iron-log-auth',JSON.stringify({at:'x.eyJzdWIiOiIwIn0.y',rt:'r',exp:Math.floor(Date.now()/1000)+86400,uid,email:'t@example.com'}));localStorage.setItem('iron-log-local-ok','1');},uid);
 await p.reload(); await p.clock.runFor(4000);
 // log two sets on the first lift, then walk away
-const ex=await p.evaluate(()=>{const e=effEx(workoutId)[0]; bump(e.id,0,'w',100); bump(e.id,0,'r',8); bump(e.id,1,'w',100); bump(e.id,1,'r',8); return e.id;});
+const ex=await p.evaluate(()=>{const e=effEx(workoutId)[0]; typed(e.id,0,'w','100'); typed(e.id,0,'r','8'); typed(e.id,1,'r','8'); return e.id;});
 await p.clock.runFor(30*60000);
 let st=await p.evaluate(()=>sessions.length);
 ok('no auto-save at 30 minutes', st===0, {st});
@@ -27,12 +27,12 @@ await p.clock.runFor(70*60000);
 st=await p.evaluate(()=>sessions.length);
 ok('no repeat saves when nothing changed', st===1, {st});
 // comes back, adds a set, walks away again -> same session updated, no prompt
-await p.evaluate(ex=>{ensureRows(ex); if(values[ex].length<3) addSet(ex); bump(ex,2,'w',100); bump(ex,2,'r',7);},ex);
+await p.evaluate(ex=>{ensureRows(ex); if(values[ex].length<3) addSet(ex); typed(ex,2,'w','100'); typed(ex,2,'r','7');},ex);
 await p.clock.runFor(62*60000);
 st=await p.evaluate(ex=>({n:sessions.length,sets:sessions[0].entries[ex].length,rev:sessions[0].rev}),ex);
 ok('later edits update the same session', st.n===1 && st.sets===3 && st.rev===1, {st});
 // manual save after that: updates, no dialog
-await p.evaluate(ex=>{bump(ex,2,'r',1); saveSession();},ex);
+await p.evaluate(ex=>{typed(ex,2,'r','8'); saveSession();},ex);
 st=await p.evaluate(ex=>({n:sessions.length,sets:sessions[0].entries[ex].map(s=>s.r).join('/')}),ex);
 ok('tapping Save afterward updates it without asking', st.n===1 && st.sets==='8/8/8' && !errs.some(e=>e.startsWith('DIALOG')), {st,errs});
 ok('no page errors', !errs.filter(e=>!e.startsWith('DIALOG')).length, errs);

@@ -163,11 +163,11 @@ for (const c of rotCases) {
   const r3 = await p.evaluate(([pg]) => {
     applyProgram(pg); workoutId = 'A'; sessions = [{ id: 1, date: new Date('2026-10-12T17:00').toISOString(), workout: 'A', entries: { 'bench-press': [{ w: 185, r: 5 }, { w: 185, r: 5 }, { w: 185, r: 5 }] } }]; bumpSessions();
     values = { 'bench-press': [{ w: '200', r: '5', e: '8' }, { w: '', r: '4', t: 'w' }] };
-    fillAll(); const v = values['bench-press'];
-    return v.map(x => x.w + 'x' + x.r + (x.e || '') + (x.t || '')).join(',');
+    addSet('bench-press'); const e = findEx('bench-press'); curLift = 'bench-press';
+    return setTargets(e, planFor(e), values['bench-press']).map(x => x.w + 'x' + x.r + (x.done ? 'd' : '')).join(',');
   }, [prog([ex({})])]);
-  const ok3 = r3 === '200x58,190x4w,190x' && !p.errs.length; if (!ok3) fail++;
-  console.log((ok3 ? 'PASS ' : 'FAIL ') + 'fill to plan keeps typed weight, reps, effort and tags' + (ok3 ? '' : ' got ' + r3 + p.errs.join(';')));
+  const ok3 = r3 === '200x5d,x4d,190x5' && !p.errs.length; if (!ok3) fail++;
+  console.log((ok3 ? 'PASS ' : 'FAIL ') + 'set targets: typed numbers win, warm-ups get no planned weight, open sets show the plan' + (ok3 ? '' : ' got ' + r3 + p.errs.join(';')));
   await ctx.close();
 }
 await b.close();

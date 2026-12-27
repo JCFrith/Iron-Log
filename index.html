@@ -485,11 +485,6 @@
   .tr.new { color:var(--accent-hi); font-size:11px; letter-spacing:.08em; }
   .mini { font-size:11px; font-weight:900; }
   .mini.up { color:var(--ok); } .mini.down { color:var(--danger); }
-  .heat { display:flex; gap:5px; }
-  .hb { flex:1; height:22px; border-radius:6px; background:rgba(255,255,255,.05); }
-  .hb.h1 { background:rgba(var(--accent-rgb),.28); }
-  .hb.h2 { background:rgba(var(--accent-rgb),.55); }
-  .hb.h3 { background:var(--accent); }
   .gbar { display:flex; align-items:center; gap:9px; margin-bottom:8px; }
   .gn { flex:none; width:88px; font-size:12px; font-weight:800; color:var(--dim); }
   .gtrack { flex:1; height:9px; border-radius:99px; background:rgba(255,255,255,.05); overflow:hidden; }
@@ -1595,8 +1590,6 @@
   .lifttab td { border-top-color:rgba(255,255,255,.055); }
   .gtrack,.stdbar { background:rgba(255,255,255,.055); }
   .gfill,.stdfill { box-shadow:0 0 15px rgba(var(--accent-rgb),.18); }
-  .hb { transition:transform .2s var(--motion-spring),filter .2s ease; }
-  .hb:hover { transform:translate3d(0,-2px,0); filter:brightness(1.15); }
 
   /* Menu, overlays and sheets */
   .menuback,
@@ -1845,15 +1838,11 @@
   .wsrow { display:flex; align-items:center; gap:10px; margin-bottom:9px; }
   .wsn { flex:none; width:86px; font-size:12.5px; font-weight:800; color:var(--dim); }
   .wstrack { position:relative; flex:1; height:12px; border-radius:99px; background:rgba(255,255,255,.05); overflow:hidden; }
-  .wsband { position:absolute; top:0; bottom:0; background:rgba(255,255,255,.09); border-left:1px solid rgba(255,255,255,.22); border-right:1px solid rgba(255,255,255,.22); }
   .wsfill { position:absolute; left:0; top:0; bottom:0; border-radius:99px; }
-  .wsfill.under { background:rgba(255,255,255,.28); }
-  .wsfill.in { background:linear-gradient(90deg,var(--accent),var(--accent-hi)); box-shadow:0 0 10px rgba(var(--accent-rgb),.4); }
-  .wsfill.over { background:var(--warn); box-shadow:0 0 10px rgba(251,191,36,.4); }
-  .wsv { flex:none; width:26px; text-align:right; font-size:13px; font-weight:900; }
-  .wsv.under { color:var(--faint); }
-  .wsv.in { color:var(--text); }
-  .wsv.over { color:var(--warn); }
+  .wsfill { background:rgba(var(--accent-rgb),.6); }
+  .wsfill.full { background:linear-gradient(90deg,var(--accent),var(--accent-hi)); }
+  .wsv { flex:none; width:62px; text-align:right; font-size:13px; font-weight:900; color:var(--dim); white-space:nowrap; }
+  .wsv.full { color:var(--text); }
   .warnline b { color:var(--warn); }
   .mutebtn { margin-top:9px; min-height:34px; padding:0 12px; border-radius:10px; border:1px solid var(--border);
     background:rgba(255,255,255,.05); color:var(--dim); font-size:12px; font-weight:800; }
@@ -1977,7 +1966,6 @@
   .exc.full .exidx { animation:ilComplete .3s var(--ease-out) both; }
   @keyframes prbounce { 0% { opacity:0; transform:scale(.6) rotate(-12deg); } 60% { opacity:1; transform:scale(1.1) rotate(4deg); } 100% { transform:none; } }
   @keyframes pop { from { transform:scale(.7); opacity:0; } to { transform:none; opacity:1; } }
-  @media (hover:none) { .hb:hover { transform:none; filter:none; } }
   /* reduced motion: keep fades, drop movement */
   @media (prefers-reduced-motion:reduce) {
     main .a, .menu, .sheet, .toast, .menuback, .sheetback { animation:ilFade .18s ease both !important; animation-duration:.18s !important; }
@@ -2002,24 +1990,23 @@
   .sched.rot { grid-template-columns:repeat(auto-fit,minmax(56px,1fr)) !important; }
   .sched.rot .dow { font-size:11px; white-space:nowrap; }
   .rotnote { margin-top:8px; }
-  .bodymap { margin:4px 0 14px; }
-  .bodymap.loading { min-height:60px; }
-  .bm-pair { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
-  .bm-col { display:flex; flex-direction:column; align-items:center; gap:4px; }
-  .bm-cap { color:var(--faint); font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
-  .bm-svg { width:100%; max-width:200px; height:auto; display:block; }
-  .bm-svg g { stroke:rgba(0,0,0,.55); stroke-width:1.2; }
-  .bm-svg g[onclick] { cursor:pointer; }
-  .bm-inert { fill:#2a2826; }
-  .bm-zero { fill:#3a3734; }
-  .bm-under { fill:rgba(var(--accent-rgb),.42); }
-  .bm-in { fill:var(--accent); }
-  .bm-over { fill:var(--warn); }
   .bm-legend { display:flex; flex-wrap:wrap; justify-content:center; gap:6px 14px; margin-top:10px; color:var(--dim); font-size:12px; font-weight:700; }
   .bm-legend span { display:inline-flex; align-items:center; gap:6px; }
   .bm-sw { display:inline-block; width:12px; height:12px; border-radius:3px; }
-  .bm-sw.bm-zero { background:#3a3734; } .bm-sw.bm-under { background:rgba(var(--accent-rgb),.42); }
-  .bm-sw.bm-in { background:var(--accent); } .bm-sw.bm-over { background:var(--warn); }
+  .bm-sw.none { background:#3a3c41; } .bm-sw.todo { background:#8b9098; } .bm-sw.part { background:color-mix(in srgb,var(--accent) 60%,#8b9098); } .bm-sw.full { background:var(--accent); }
+  .wbody { height:clamp(230px,36vh,340px); margin:10px 0 14px; } .wbody [data-g] { cursor:pointer; }
+  .wkleft { margin-top:16px; }
+  .wkday { display:flex; gap:12px; padding:9px 0; border-top:1px solid rgba(255,255,255,.06); font-size:14px; }
+  .wkd { flex:none; width:44px; color:var(--accent-hi); font-weight:800; } .wkd.late, .wklate { color:var(--warn); } .wklate { font-size:12px; font-weight:700; white-space:nowrap; }
+  .wkday p { margin:3px 0 0; color:var(--dim); font-size:12.5px; line-height:1.45; }
+  .cbody { display:flex; align-items:center; gap:16px; margin-top:8px; }
+  .cbody .sbody { flex:none; width:116px; height:126px; margin:0; }
+  .cbn { margin:0; font-size:14px; color:var(--dim); } .cbn b { color:var(--text); font-size:22px; }
+  .year { display:grid; grid-template-columns:26px repeat(31,minmax(0,1fr)); gap:2px; align-items:center; max-width:620px; }
+  .ym { color:var(--dim); font-size:11px; font-weight:700; line-height:1; }
+  .year i { aspect-ratio:1; border-radius:2px; } .year i[data-t] { cursor:pointer; } .year i.on { outline:2px solid var(--text); outline-offset:1px; }
+  .y0 { background:rgba(255,255,255,.06); } .y1 { background:rgba(var(--accent-rgb),.3); } .y2 { background:rgba(var(--accent-rgb),.52); } .y3 { background:rgba(var(--accent-rgb),.76); } .y4 { background:var(--accent-hi); } .ya { background:#7d8590; }
+  .yrleg { justify-content:flex-start; } .yrleg i { width:11px; height:11px; border-radius:2px; }
   .devbadge { position:fixed; left:50%; transform:translateX(-50%); top:calc(4px + env(safe-area-inset-top)); z-index:60; pointer-events:none;
     padding:2px 8px; border-radius:6px; background:#7c3aed; color:#fff; font-size:11px; font-weight:900; letter-spacing:.08em; }
     /* ============ v16 HIG pass 2 ============ */
@@ -2137,8 +2124,8 @@
 </div></header>
 <div class="ambient" aria-hidden="true"><div class="agrid"></div><div class="aorb a"></div><div class="aorb b"></div><div class="aorb c"></div></div>
 <main id="main"></main>
-<script src="nutrition.js?v=17.0"></script>
-<script src="records.js?v=17.0"></script>
+<script src="nutrition.js?v=17.1"></script>
+<script src="records.js?v=17.1"></script>
 <script>
 
 "use strict";
@@ -2178,6 +2165,35 @@ let PROG_DEFAULT = "";     // program-level default progression rule ("double" w
 let PROG_RPECAP = 0;       // program-level effort cap (RPE); 0 = no cap
 let ROT_SEQ = null;        // program-defined rotation order; null = workout order
 let PROG_PATH = "";        // program path key (male_/female_) for the body map
+// v16.2: program JSON is coach-written data. Coerce every number and restrict workout keys,
+// so nothing in it can reach an inline handler or break the planner's arithmetic.
+function numIn(v, d, lo, hi){ const n = Number(v); return isFinite(n) && n>=lo && n<=hi ? n : d; }
+function readProgram(p){
+  const built = {};
+  for (const [k,w] of Object.entries(p.workouts)){
+    if (!/^[A-Za-z0-9][A-Za-z0-9 _-]{0,23}$/.test(k) || !w || typeof w!=="object") continue;
+    built[k] = { label:String(w.label||("Workout "+k)), tag:String(w.tag||""), exercises:(Array.isArray(w.exercises)?w.exercises:[]).filter(e=>e && slug(String(e.name||""))).map(e=>{
+      const mn = numIn(e.min, 8, 1, 3600), mx = Math.max(mn, numIn(e.max, mn, 1, 3600));
+      return {
+      id:slug(String(e.name)), name:String(e.name), min:mn, max:mx, sets:Math.round(numIn(e.sets, 2, 1, 12)), cat:e.cat?String(e.cat):null,
+      note:String(e.note||""), bw:!!e.bw, unit:e.unit==="sec"?"sec":"reps", rest:numIn(e.rest, 0, 0, 3600), inc:numIn(e.inc, 0, 0, 100),
+      prog:PROGS.includes(e.prog) ? e.prog : "", rpeCap:numIn(e.rpeCap, 0, 0, 10),
+      alts:Array.isArray(e.alts) ? e.alts.map(x=>String(x||"").trim()).filter(Boolean) : []
+    }; }) };
+    built[k].exercises.forEach(e=>{ if (!LIBNAME[e.id]) LIBNAME[e.id]=e.name; });
+  }
+  return built;
+}
+function readSchedule(p, built){
+  const out = {};
+  for (let d=0; d<7; d++){
+    let v = (p.schedule||{})[String(d)] ?? null;
+    if (Array.isArray(v)){ v = v.filter(x=>typeof x==="string" && built[x]); if (!v.length) v = null; }
+    else if (!(typeof v==="string" && built[v])) v = null;
+    out[d] = v;
+  }
+  return out;
+}
 function applyProgram(p){
   _planCache = Object.create(null); _planStamp = null; _pfCache = Object.create(null); _pfStamp = null;   // program data changed \u2014 plans must recompute
   if (!p || !p.workouts){
@@ -2185,31 +2201,10 @@ function applyProgram(p){
     if (!Object.keys(WORKOUTS).includes(workoutId)) workoutId = Object.keys(WORKOUTS)[0];
     return;
   }
-  const built = {};
-  // v16.2: program JSON is coach-written data. Coerce every number and restrict workout keys,
-  // so nothing in it can reach an inline handler or break the planner's arithmetic.
-  const num = (v, d, lo, hi)=>{ const n = Number(v); return isFinite(n) && n>=lo && n<=hi ? n : d; };
-  for (const [k,w] of Object.entries(p.workouts)){
-    if (!/^[A-Za-z0-9][A-Za-z0-9 _-]{0,23}$/.test(k) || !w || typeof w!=="object") continue;
-    built[k] = { label:String(w.label||("Workout "+k)), tag:String(w.tag||""), exercises:(Array.isArray(w.exercises)?w.exercises:[]).filter(e=>e && slug(String(e.name||""))).map(e=>{
-      const mn = num(e.min, 8, 1, 3600), mx = Math.max(mn, num(e.max, mn, 1, 3600));
-      return {
-      id:slug(String(e.name)), name:String(e.name), min:mn, max:mx, sets:Math.round(num(e.sets, 2, 1, 12)), cat:e.cat?String(e.cat):null,
-      note:String(e.note||""), bw:!!e.bw, unit:e.unit==="sec"?"sec":"reps", rest:num(e.rest, 0, 0, 3600), inc:num(e.inc, 0, 0, 100),
-      prog:PROGS.includes(e.prog) ? e.prog : "", rpeCap:num(e.rpeCap, 0, 0, 10),
-      alts:Array.isArray(e.alts) ? e.alts.map(x=>String(x||"").trim()).filter(Boolean) : []
-    }; }) };
-    built[k].exercises.forEach(e=>{ if (!LIBNAME[e.id]) LIBNAME[e.id]=e.name; });
-  }
+  const built = readProgram(p), num = numIn;
   if (!Object.keys(built).length){ applyProgram(null); return; }
   WORKOUTS = built;
-  SCHEDULE = {};
-  for (let d=0; d<7; d++){
-    let v = (p.schedule||{})[String(d)] ?? null;
-    if (Array.isArray(v)){ v = v.filter(x=>typeof x==="string" && built[x]); if (!v.length) v = null; }
-    else if (!(typeof v==="string" && built[v])) v = null;
-    SCHEDULE[d] = v;
-  }
+  SCHEDULE = readSchedule(p, built);
   INC = num(p.inc, 5, 0.5, 100);
   WEEK_TARGET = Math.round(num(p.weekTarget, 5, 1, 14));
   DELOAD_EVERY = (Number(p.deloadEvery)===0) ? 0 : Math.round(num(p.deloadEvery, 7, 2, 52));
@@ -2257,7 +2252,7 @@ SCHEDULE = BUILTIN_SCHEDULE;
 const SUPA = "https://dercdbnghufetxjplpgq.supabase.co";
 const SUPA_KEY = "sb_publishable_DwhAO12EzwOlMgLUpxdwkg_AuXGS3lY";
 const AUTH_KEY = "iron-log-auth";
-const APP_VERSION = "17.0";
+const APP_VERSION = "17.1";
 const THEMES = { ember:"Ember", rose:"Rose", ocean:"Ocean", forest:"Forest", crimson:"Crimson" };
 let theme = "ember";
 try { const t = localStorage.getItem("iron-log-theme"); if (t && THEMES[t]) theme = t; } catch(e){}
@@ -3164,7 +3159,7 @@ async function loadCoach(){
   const [pr, lr, gr, nr, wr, dr, fr] = await Promise.all([
     sb("/rest/v1/profiles?select=user_id,display_name,program_id"),
     sb("/rest/v1/logs?select=user_id,data,updated_at"),
-    sb("/rest/v1/programs?select=id,name"),
+    sb("/rest/v1/programs?select=id,name,path,data"),
     sb("/rest/v1/coach_notes?select=athlete,session_id,body,created_at&order=created_at.desc&limit=400"),
     sb("/rest/v1/whoop_recovery?select=user_id,recovery_score,sleep_hours,updated_at"),
     sb("/rest/v1/whoop_days?select=*&order=day.asc"),
@@ -3342,8 +3337,8 @@ function renderTut(){
   h += T("Deload weeks", "Every 7th training week the app cuts loads to ~50% automatically. Take it \u2014 that\u2019s when growth consolidates. Or hit Skip and the counter resets.");
   h += T("Never lose work", "Everything you type saves to your phone instantly \u2014 close the app mid-workout and it\u2019s waiting when you return. Forget to tap Save and the workout saves itself after an hour with no changes. Saved sessions sync to your account, so your history follows you to any device.");
   h += T("Strength standards", "Your estimated 1RM on the barbell lifts, ranked against population strength standards for your bodyweight \u2014 Beginner through Elite \u2014 with the exact number that gets you to the next level. Machine lifts don\u2019t map to standards, so only barbell movements appear.");
-  h += T("Progress tab", "30-day summary vs the previous 30, weekly consistency, muscle-group balance, recent PRs. Tap any lift for its full story: top-set chart, estimated 1RM trend, PR history, every session ever.");
-  if (profile && profile.is_coach) h += T("Coach tab", "Your roster: sessions this week vs target, last trained, volume, latest note. Tap an athlete for their session-by-session lift table with progress arrows. Assign programs from the dropdown.");
+  h += T("Progress tab", "<b>This week by muscle</b> shows sets done against your own program and which days cover the rest. <b>Your year</b> is one square per day, brighter for heavier sessions; tap one to see it. Below that: 30-day trends, muscle balance and recent PRs. Tap any lift for its full story: top-set chart, estimated 1RM trend, PR history, every session ever.");
+  if (profile && profile.is_coach) h += T("Coach tab", "Your roster: a body map of what each athlete has trained this week against their own program, sessions vs target, last trained, volume, latest note. Tap an athlete for their session-by-session lift table with progress arrows. Assign programs from the dropdown.");
   h += '</div>';
   return h;
 }
@@ -3837,9 +3832,9 @@ let _planCache = Object.create(null), _planStamp = null;   // §1 per-workout pl
 function persist(){ try { localStorage.setItem(KEY, JSON.stringify({owner:logOwner, sessions, deloadSkips, stallMutes, metrics, deleted:deletedIds.slice(-300), deletedMetrics:deletedMetricIds.slice(-300)})); return true; } catch(e){ toast("Couldn\u2019t save on this device \u2014 storage may be full. Export a backup from the System panel."); return false; } }
 
 // ================= Schedule =================
-function altPick(list, dow){
-  for (let i=sessions.length-1;i>=0;i--){
-    const s=sessions[i];
+function altPick(list, dow, ss=sessions){
+  for (let i=ss.length-1;i>=0;i--){
+    const s=ss[i];
     if (new Date(s.date).getDay()===dow && list.includes(s.workout))
       return list[(list.indexOf(s.workout)+1)%list.length];
   }
@@ -4059,105 +4054,100 @@ function volBand(){
   const hi = Number(raw.volMax)>0 ? Number(raw.volMax) : 20;
   return {lo, hi};
 }
-function weeklyGroupSets(weekK){
-  const g = {};
-  for (const s of sessions){
-    if (s.activity) continue;
-    if (weekKey(s.date) !== weekK) continue;
-    for (const [id,sets] of Object.entries(s.entries||{})){
-      const n = workSets(sets).filter(x=>x.r>0).length;
-      if (!n) continue;
-      const grp = groupOf(id);
-      g[grp] = (g[grp]||0) + n;
-    }
-  }
-  return g;
+// This week against the program: sets done (d) and planned (n) per muscle, and the workouts still open.
+// seq: the rotation order when rotation is on, otherwise null and the weekday schedule decides.
+function weekStatus(ss, W, S, prog, seq, target){
+  const wk = weekKey(new Date().toISOString()), muscle = {}, at = id=>{ const g = groupOf(id,W); return muscle[g]||(muscle[g]={d:0,n:0}); };
+  const lifts = ss.filter(s=>!s.activity), now = lifts.filter(s=>weekKey(s.date)===wk), before = lifts.filter(s=>weekKey(s.date)<wk);
+  const same = s=>s.prog===undefined || s.prog===prog;
+  let open;
+  if (seq){
+    const last = before.filter(s=>same(s) && seq.includes(s.workout)).pop();
+    const from = last ? seq.indexOf(last.workout)+1 : 0;
+    open = Array.from({length:target}, (_,i)=>({k:seq[(from+i)%seq.length]}));
+  } else open = [1,2,3,4,5,6,0].map(dow=>({dow, k:Array.isArray(S[dow]) ? altPick(S[dow], dow, before) : S[dow]})).filter(x=>x.k);
+  open.forEach(x=>W[x.k].exercises.forEach(e=>{ at(e.id).n += e.sets; }));
+  now.forEach(s=>{
+    for (const [id,sets] of Object.entries(s.entries||{})){ const n = workSets(sets).filter(x=>x.r>0).length; if (n) at(id).d += n; }
+  });
+  now.filter(same).forEach(s=>{   // its own weekday first, so a missed Monday stays open when Friday repeats the workout
+    const dow = new Date(s.date).getDay(), hit = open.find(x=>x.k===s.workout && x.dow===dow) || open.find(x=>x.k===s.workout);
+    if (hit) open.splice(open.indexOf(hit),1);
+  });
+  return {muscle, open};
 }
-function plannedGroupSets(){
-  // what the assigned program prescribes in a full week, for groups with no work logged yet
-  const g = {};
-  for (const [dow, wid] of Object.entries(SCHEDULE||{})){
-    const keys = Array.isArray(wid) ? [wid[0]] : (wid ? [wid] : []);
-    for (const k of keys){
-      const w = WORKOUTS[k]; if (!w) continue;
-      for (const e of w.exercises){
-        if (!e.cat || !CAT_GROUP[e.cat]) continue;
-        const grp = CAT_GROUP[e.cat];
-        g[grp] = (g[grp]||0) + (e.sets||0);
-      }
-    }
-  }
-  return g;
+function myWeek(){ return weekStatus(sessions, WORKOUTS, SCHEDULE, curProg(), rotationOn ? rotationSeq() : null, WEEK_TARGET); }
+function weekTotals(muscle){   // extra sets on one muscle never cover for another
+  return Object.values(muscle).reduce((t,m)=>({d:t.d+Math.min(m.d,m.n), n:t.n+m.n}), {d:0,n:0});
 }
 // ===== Muscle map (geometry: MuscleMap by Melih Colpan, MIT; loaded on demand from bodymap.json) =====
-let BODY = null, bodyLoading = false, bodyView = "front";
+let BODY = null, bodyLoading = false;
 function loadBody(){
   if (BODY || bodyLoading) return; bodyLoading = true;
-  fetch("bodymap.json").then(r=>r.ok?r.json():null).then(j=>{ BODY = j; bodyLoading = false; if (!j) return; if (tab==="progress") render(); else if (tab==="train") softRender(); })
+  fetch("bodymap.json").then(r=>r.ok?r.json():null).then(j=>{ BODY = j; bodyLoading = false; if (!j) return; if (tab==="progress" || tab==="coach") render(); else if (tab==="train") softRender(); })
     .catch(()=>{ bodyLoading = false; });
 }
 const GROUP_SLUGS = { Quads:["quadriceps"], Hamstrings:["hamstring"], Glutes:["gluteal"], Chest:["chest"],
   Back:["upperBack","trapezius"], Shoulders:["deltoids"], Biceps:["biceps"], Triceps:["triceps"],
   Calves:["calves"], Core:["abs","obliques"], "Lower back":["lowerBack"] };
 function bodySex(){ return /^female/.test(PROG_PATH||"") ? "female" : "male"; }
-function setBodyView(v){ bodyView = v; render(); }
-function tapMuscle(g){ const cur = weeklyGroupSets(weekKey(new Date().toISOString())); toast(g+" \u00B7 "+(cur[g]||0)+" working sets this week"); }
-function bodyMapHtml(cur, lo, hi){
-  if (!BODY){ loadBody(); return '<div class="bodymap loading"><p class="statline">Loading muscle map\u2026</p></div>'; }
-  const sexData = BODY[bodySex()] || BODY.male;
-  const slugGroup = {}; for (const [g,sl] of Object.entries(GROUP_SLUGS)) sl.forEach(x=>{ slugGroup[x]=g; });
-  const views = ["front","back"].map(v=>{
-    const d = sexData[v]; const vb = d.vb.join(" ");
-    let svg = '<svg class="bm-svg" viewBox="'+vb+'" role="img" aria-label="'+v+' view">';
-    for (const [slug, paths] of Object.entries(d.p)){
-      const g = slugGroup[slug];
-      let cls = "bm-inert", attr = "";
-      if (g){
-        const n = cur[g]||0;
-        cls = n===0 ? "bm-zero" : n<lo ? "bm-under" : n>hi ? "bm-over" : "bm-in";
-        attr = ' onclick="tapMuscle(\''+g+'\')"';
-      }
-      svg += '<g class="'+cls+'"'+attr+'>'+(g?'<title>'+esc(g)+': '+(cur[g]||0)+' sets</title>':'')+paths.map(pd=>'<path d="'+pd+'"/>').join("")+'</g>';
-    }
-    return svg + '</svg>';
-  });
-  return '<div class="bodymap"><div class="bm-pair"><div class="bm-col"><span class="bm-cap">Front</span>'+views[0]+'</div><div class="bm-col"><span class="bm-cap">Back</span>'+views[1]+'</div></div>'
-    +'<div class="bm-legend"><span><i class="bm-sw bm-zero"></i>0</span><span><i class="bm-sw bm-under"></i>Under '+lo+'</span><span><i class="bm-sw bm-in"></i>'+lo+'\u2013'+hi+'</span><span><i class="bm-sw bm-over"></i>Over '+hi+'</span></div></div>';
+const mix = (a,b,t)=>"rgb("+a.map((v,i)=>Math.round(v+(b[i]-v)*t)).join(",")+")";
+const accentRgb = ()=>getComputedStyle(document.body).getPropertyValue("--accent-rgb").split(",").map(Number);
+// Light and dark ends of a muscle's gradient: steel until worked, then toward the theme colour. No sets planned or done: dark.
+function muscleStops(m, ac){
+  if (!m || !(m.d||m.n)) return ["#70747b","#2c2e32"];
+  const k = m.d ? .35+.65*Math.min(1, m.d/(m.n||m.d)) : 0;
+  return [mix([196,201,208], ac.map(v=>v+(255-v)*.22), k), mix([82,86,93], ac.map(v=>v*.78), k)];
 }
-function groupSetsPanel(){
-  const thisW = weekKey(new Date().toISOString());
-  const cur = weeklyGroupSets(thisW);
-  const planned = plannedGroupSets();
-  const names = Array.from(new Set(Object.keys(cur).concat(Object.keys(planned))));
+// Front and back figures. id prefixes the gradients, so several bodies can share a page.
+function bodySvgs(sex, id, muscle){
+  const d = BODY[sex] || BODY.male, groups = Object.keys(GROUP_SLUGS), slugG = {}, ac = accentRgb();
+  groups.forEach((g,n)=>GROUP_SLUGS[g].forEach(x=>{ slugG[x]=n; }));
+  const grad = (n,c)=>'<linearGradient id="'+id+n+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:'+c[0]+'"/><stop offset="1" style="stop-color:'+c[1]+'"/></linearGradient>';
+  return '<svg class="sdefs" width="0" height="0" aria-hidden="true"><defs>'+grad("x",["#55585e","#222427"])+groups.map((g,n)=>grad(n,muscleStops(muscle[g],ac))).join("")+'</defs></svg>'
+    + ["front","back"].map(v=>'<svg viewBox="'+d[v].vb.join(" ")+'" aria-hidden="true">'+Object.entries(d[v].p).map(([k,ps])=>
+      '<g fill="url(#'+id+(k in slugG ? slugG[k] : "x")+')"'+(k in slugG ? ' data-g="'+slugG[k]+'"' : '')+'>'+ps.map(q=>'<path d="'+q+'"/>').join("")+'</g>').join("")+'</svg>').join("");
+}
+function muscleSaid(muscle){ return Object.entries(muscle).map(([g,m])=>g+" "+(m.n ? m.d+" of "+m.n : m.d)+" sets").join(", "); }
+function slotDay(x, i){
+  if (x.dow===undefined) return i ? "Then" : "Next";
+  const today = new Date().getDay();
+  return x.dow===today ? "Today" : ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][x.dow];
+}
+function tapMuscle(ev){
+  const el = ev.target.closest("[data-g]"); if (!el) return;
+  const g = Object.keys(GROUP_SLUGS)[el.dataset.g], m = myWeek().muscle[g];
+  toast(g+" \u00B7 "+(!m ? "not in this week\u2019s plan" : m.n ? m.d+" of "+m.n+" sets this week" : m.d+" sets this week, none planned"));
+}
+function weekPanel(){
+  const {muscle, open} = myWeek(), t = weekTotals(muscle), {lo, hi} = volBand();
+  const names = Object.keys(muscle).sort((a,b)=>muscle[b].n-muscle[a].n || a.localeCompare(b));
   if (!names.length) return "";
-  const {lo, hi} = volBand();
-  names.sort((a,b)=>(cur[b]||0)-(cur[a]||0) || a.localeCompare(b));
-  const scaleMax = Math.max(hi+4, ...names.map(n=>cur[n]||0));
-  let h = '<h2 class="sect disp a">Weekly sets by muscle</h2><div class="panel a">';
-  h += '<p class="statline">Working sets logged this week \u00B7 reference band <b class="num">'+lo+'\u2013'+hi+'</b></p>';
-  h += bodyMapHtml(cur, lo, hi);
-  h += '<div class="wsrows">';
-  names.forEach(n=>{
-    const v = cur[n]||0;
-    const state = v>hi ? "over" : v>=lo ? "in" : "under";
-    const pct = Math.min(100, Math.round(v/scaleMax*100));
-    const bLo = Math.round(lo/scaleMax*100), bHi = Math.round(hi/scaleMax*100);
-    h += '<div class="wsrow">'
-      + '<span class="wsn">'+esc(n)+'</span>'
-      + '<span class="wstrack">'
-        + '<span class="wsband" style="left:'+bLo+'%;width:'+Math.max(1,bHi-bLo)+'%"></span>'
-        + '<span class="wsfill '+state+'" style="width:'+Math.max(2,pct)+'%"></span>'
-      + '</span>'
-      + '<span class="wsv num '+state+'">'+v+'</span>'
-      + '</div>';
+  if (!BODY) loadBody();
+  let h = '<h2 class="sect disp a">This week by muscle</h2><div class="panel a">'
+    + '<div class="volhead"><span class="vh disp num">'+t.d+' of '+t.n+'</span><span class="delta flat">planned sets done</span></div>'
+    + '<div class="sbody wbody" role="img" aria-label="'+esc(muscleSaid(muscle))+'" onclick="tapMuscle(event)">'+(BODY ? bodySvgs(bodySex(),"wm",muscle) : "")+'</div>'
+    + '<div class="bm-legend"><span><i class="bm-sw none"></i>Not planned</span><span><i class="bm-sw todo"></i>To do</span><span><i class="bm-sw part"></i>Started</span><span><i class="bm-sw full"></i>Done</span></div>'
+    + '<div class="wsrows">';
+  names.forEach(g=>{
+    const m = muscle[g], full = m.d>=m.n;
+    h += '<div class="wsrow"><span class="wsn">'+esc(g)+'</span><span class="wstrack"><span class="wsfill'+(full?' full':'')+'" style="width:'+(m.n ? Math.min(100,Math.round(m.d/m.n*100)) : 100)+'%"></span></span>'
+      + '<span class="wsv num'+(full?' full':'')+'">'+(m.n ? m.d+' of '+m.n : m.d+' extra')+'</span></div>';
   });
   h += '</div>';
-  const over = names.filter(n=>(cur[n]||0)>hi);
-  const under = names.filter(n=>(cur[n]||0)<lo && (planned[n]||0)>0);
-  if (over.length) h += '<p class="statline warnline">Above band: <b>'+over.map(esc).join(", ")+'</b></p>';
-  if (under.length && under.length<=4) h += '<p class="statline">Still below band: <b>'+under.map(esc).join(", ")+'</b></p>';
-  h += '</div>';
-  return h;
+  const over = names.filter(g=>g!=="Other" && muscle[g].d>hi);
+  if (over.length) h += '<p class="statline warnline">Above the '+lo+'\u2013'+hi+' set guide: <b>'+over.map(esc).join(", ")+'</b></p>';
+  if (open.length){
+    const pos = d=>(d+6)%7, today = pos(new Date().getDay());
+    h += '<div class="menusect wkleft">Left this week</div>';
+    open.forEach((x,i)=>{
+      const w = WORKOUTS[x.k], by = {}, late = x.dow!==undefined && pos(x.dow)<today;
+      w.exercises.forEach(e=>{ const g = groupOf(e.id); by[g] = (by[g]||0)+e.sets; });
+      h += '<div class="wkday"><span class="wkd'+(late?' late':'')+'">'+slotDay(x,i)+'</span><div><b>'+esc(w.label.replace(/^(Sun|Mon|Tue|Wed|Thu|Fri|Sat) \u00B7 /,""))+'</b>'+(late?' <span class="wklate">not logged</span>':'')
+        + '<p>'+Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([g,n])=>esc(g)+'\u00A0'+n).join(" \u00B7 ")+'</p></div></div>';
+    });
+  } else h += '<p class="statline ok">Every planned workout is logged.</p>';
+  return h+'</div>';
 }
 function isStalled(exId){
   const h = WEEKLY_PROG ? firstOfWeekHistory(exId, 3) : historyFor(exId, 3);
@@ -4219,8 +4209,8 @@ function metricDelta(days){
 // Epley is a submaximal estimator; past ~12 reps it measures work capacity, not strength.
 const E1RM_REP_CAP = 12;
 function e1rm(w,r){ return r>0 && r<=E1RM_REP_CAP && w>0 ? Math.round(w*(1+r/30)) : 0; }
-function catOf(exId){
-  for (const w of Object.values(WORKOUTS)) for (const e of w.exercises) if (e.id===exId && e.cat) return e.cat;
+function catOf(exId, W=WORKOUTS){
+  for (const w of Object.values(W)) for (const e of w.exercises) if (e.id===exId && e.cat) return e.cat;
   for (const [cat,list] of Object.entries(LIB)) if (list.some(n=>slug(n)===exId)) return cat;
   return null;
 }
@@ -4249,7 +4239,7 @@ Object.assign(CAT_GROUP, { back:"Back", chest:"Chest", shoulders:"Shoulders", co
   if (!LIB.lats)      LIB.lats      = merge("vert_pull");
   if (!LIB.delts)     LIB.delts     = merge("sh_press","side_delt","rear_delt");
 })();
-function groupOf(exId){ const c=catOf(exId); return (c && CAT_GROUP[c]) || "Other"; }
+function groupOf(exId, W){ const c=catOf(exId, W); return (c && CAT_GROUP[c]) || "Other"; }
 function summaryStats(days){
   const cutoff = Date.now()-days*86400000, prevCut = Date.now()-2*days*86400000;
   const mk = ()=>({workouts:0,sets:0,reps:0,vol:0});
@@ -4282,15 +4272,36 @@ function prLog(){
   }
   return out;
 }
-function consistencyWeeks(n){
-  const out=[]; const now=new Date(); const day=(now.getDay()+6)%7;
-  now.setDate(now.getDate()-day); now.setHours(0,0,0,0);
-  for (let i=n-1;i>=0;i--){
-    const wkStart=new Date(now.getTime()-i*7*86400000);
-    const key=dayKey(wkStart);
-    out.push({key, n:sessions.filter(s=>weekKey(s.date)===key).length});
+// Last 12 months, one square per day: a month per row, brighter for more weight moved.
+function yearGrid(){
+  const now = new Date(), days = {}, start = new Date(now.getFullYear(), now.getMonth()-11, 1), from = dayKey(start), end = dayKey(now);
+  for (const s of sessions){
+    const k = dayKey(new Date(s.date)); if (k<from || k>end) continue;
+    const x = days[k] || (days[k] = {v:0, lift:false, names:[]});
+    if (s.activity) x.names.push(s.activity.name);
+    else { x.lift = true; x.v += sessVol(s); x.names.push(sameProg(s) && WORKOUTS[s.workout] ? WORKOUTS[s.workout].label : "Workout "+s.workout); }
   }
-  return out;
+  const vols = Object.values(days).filter(x=>x.v>0).map(x=>x.v).sort((a,b)=>a-b), top = vols[Math.floor(.9*(vols.length-1))] || 1;   // one huge day must not dim the rest
+  let h = '';
+  for (let i=0;i<12;i++){
+    const m = new Date(start.getFullYear(), start.getMonth()+i, 1), y = m.getFullYear(), mo = m.getMonth(), len = new Date(y,mo+1,0).getDate();
+    h += '<span class="ym">'+m.toLocaleDateString(undefined,{month:"short"})+'</span>';
+    for (let d=1; d<=31; d++){
+      const day = new Date(y,mo,d), k = dayKey(day), x = d<=len && days[k];
+      if (d>len || k>end){ h += '<i></i>'; continue; }
+      h += !x ? '<i class="y0"></i>' : '<i class="'+(x.lift ? "y"+Math.max(1,Math.min(4,Math.ceil(4*x.v/top))) : "ya")+'" data-t="'
+        + esc(day.toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"})+" \u00B7 "+x.names.join(" + ")+(x.v ? " \u00B7 "+fmtK(x.v)+" lb" : ""))+'"></i>';
+    }
+  }
+  const n = Object.keys(days).length, say = n+' training day'+(n===1?'':'s')+' in the last 12 months';
+  return '<h2 class="sect disp a">Your year</h2><div class="panel a"><div class="year" role="img" aria-label="'+say+'" onclick="tapDay(event)">'+h+'</div>'
+    + '<p class="statline" id="yrsay" aria-live="polite">'+say+'.'+(n?' Tap a square to see it.':'')+'</p>'
+    + '<div class="bm-legend yrleg"><span>Lighter <i class="y1"></i><i class="y2"></i><i class="y3"></i><i class="y4"></i> Heavier</span><span><i class="ya"></i>Activity</span></div></div>';
+}
+function tapDay(ev){
+  const t = ev.target.dataset.t; if (!t) return;
+  ev.currentTarget.querySelectorAll(".on").forEach(el=>el.classList.remove("on")); ev.target.classList.add("on");
+  document.getElementById("yrsay").textContent = t;
 }
 function groupVolume(days){
   const cutoff = Date.now()-days*86400000;
@@ -4816,15 +4827,7 @@ function curSetIdx(rows){
 }
 function sessionBodyHtml(){
   if (!BODY){ loadBody(); return '<div class="sbody"></div>'; }
-  const d = BODY[bodySex()] || BODY.male, groups = Object.keys(GROUP_SLUGS), slugG = {};
-  groups.forEach((g,n)=>GROUP_SLUGS[g].forEach(x=>{ slugG[x]=n; }));
-  const grad = (id,a,b)=>'<linearGradient id="'+id+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0"'+a+'/><stop offset="1"'+b+'/></linearGradient>';
-  let h = '<div class="sbody" id="sbody" role="img"><svg class="sdefs" width="0" height="0" aria-hidden="true"><defs>'
-    + grad("sbx",' stop-color="#55585e"',' stop-color="#222427"') + groups.map((g,n)=>grad("sb"+n,"","")).join("") + '</defs></svg>';
-  for (const v of ["front","back"])
-    h += '<svg viewBox="'+d[v].vb.join(" ")+'" aria-hidden="true">'+Object.entries(d[v].p).map(([k,ps])=>
-      '<g fill="url(#sb'+(k in slugG ? slugG[k] : "x")+')"'+(k in slugG ? ' data-g="'+slugG[k]+'"' : '')+'>'+ps.map(q=>'<path d="'+q+'"/>').join("")+'</g>').join("")+'</svg>';
-  return h+'</div>';
+  return '<div class="sbody" id="sbody" role="img">'+bodySvgs(bodySex(),"sb",{})+'</div>';
 }
 function sessionNotesHtml(){
   return '<div class="panel a" style="margin-top:12px"><h2 class="sect disp" style="margin:0 0 8px">Session notes</h2>'
@@ -4959,16 +4962,13 @@ function refreshSession(flash){
 let _flashT = null;
 function paintBody(muscle, flash){
   const box = document.getElementById("sbody"); if (!box) return;
-  const ac = getComputedStyle(document.body).getPropertyValue("--accent-rgb").split(",").map(Number);
-  const mix = (a,b,t)=>"rgb("+a.map((v,i)=>Math.round(v+(b[i]-v)*t)).join(",")+")", white=[255,255,255], black=[0,0,0];
+  const ac = accentRgb(), white = [255,255,255];
   const e = findEx(curLift), curG = e && liftGroup(e), said = [];
   Object.keys(GROUP_SLUGS).forEach((g,n)=>{
-    const m = muscle[g], k = m && m.d ? .35+.65*m.d/m.n : 0;
+    const m = muscle[g], c = flash===g ? [mix(ac,white,.85), mix(ac,white,.35)] : muscleStops(m,ac);
     if (m) said.push(g+" "+m.d+" of "+m.n+" sets");
-    const hi = ac.map(v=>v+(255-v)*.22), lo = ac.map(v=>v*.78);
     const stops = document.getElementById("sb"+n).children;
-    stops[0].style.stopColor = flash===g ? mix(ac,white,.85) : m ? mix([196,201,208],hi,k) : "#70747b";
-    stops[1].style.stopColor = flash===g ? mix(ac,white,.35) : m ? mix([82,86,93],lo,k) : "#2c2e32";
+    stops[0].style.stopColor = c[0]; stops[1].style.stopColor = c[1];
     box.querySelectorAll('[data-g="'+n+'"]').forEach(el=>el.classList.toggle("cur", g===curG));
   });
   box.setAttribute("aria-label", "Muscles today: "+said.join(", "));
@@ -5540,6 +5540,7 @@ function renderProgress(){
   }
   h += '</div>';
   if (typeof renderRecordsCard==="function") h += renderRecordsCard();
+  h += weekPanel();
   const S = summaryStats(30);
   h += '<h2 class="sect disp a">Last 30 days</h2>';
   h += '<div class="panel a"><div class="bmetrics" style="margin:0 0 10px">'
@@ -5547,16 +5548,11 @@ function renderProgress(){
     + statCell("Sets", S.cur.sets, pctDelta(S.cur.sets,S.prev.sets))
     + statCell("Volume", fmtK(S.cur.vol), pctDelta(S.cur.vol,S.prev.vol))
     +'</div>';
-  const weeks = consistencyWeeks(12);
-  h += '<div class="heat">';
-  weeks.forEach(w=>{ const lvl = w.n>=WEEK_TARGET?3:w.n>=Math.ceil(WEEK_TARGET/2)?2:w.n>0?1:0;
-    h += '<span class="hb h'+lvl+'" title="'+w.key+': '+w.n+'"></span>'; });
-  h += '</div><p class="statline">12-week consistency \u00B7 vs prior 30 days</p>'+ytdTimeLine()+workoutTimeLine()+'</div>';
+  h += '<p class="statline">vs prior 30 days</p>'+ytdTimeLine()+workoutTimeLine()+'</div>'+yearGrid();
 
   const gv = groupVolume(30);
   if (gv.length){
     h += strengthPanel();
-  h += groupSetsPanel();
   h += '<h2 class="sect disp a">Muscle groups \u2014 30 days</h2><div class="panel a">';
     const maxv = gv[0].v||1;
     gv.forEach(g=>{
@@ -5748,6 +5744,12 @@ function renderAthleteDetail(){
   h += '</tbody></table></div>';
   return h;
 }
+function athleteWeek(a){   // each athlete against their own program, not the coach's
+  const p = coachData.programs.find(x=>x.id===a.program_id), d = p && p.data && p.data.workouts ? p.data : null, W = d ? readProgram(d) : {};
+  const own = Object.keys(W).length>0, target = own ? Math.round(numIn(d.weekTarget, 5, 1, 14)) : 5;
+  return Object.assign({target, sex: p && /^female/.test(p.path||"") ? "female" : "male"},
+    weekStatus(a.sessions, own ? W : BUILTIN_WORKOUTS, own ? readSchedule(d, W) : BUILTIN_SCHEDULE, a.program_id||"builtin", null, target));
+}
 function renderCoach(){
   if (!coachData) return '<div class="panel a"><p class="empty">Loading roster\u2026</p></div>';
   if (progEdit) return renderProgEdit();
@@ -5770,17 +5772,20 @@ function renderCoach(){
       h += '</div>';
     }
   }
+  if (!BODY) loadBody();
   h += '<h2 class="sect disp a">Roster \u2014 '+coachData.athletes.length+' athlete'+(coachData.athletes.length===1?'':'s')+'</h2>';
   [...coachData.athletes].sort((x,y)=>athleteFlags(y).length-athleteFlags(x).length).forEach((a,i)=>{
-    const flags = athleteFlags(a);
+    const flags = athleteFlags(a), w = athleteWeek(a), t = weekTotals(w.muscle);
     h += '<div class="panel a coachcard" style="animation-delay:'+(Math.min(i,8)*22)+'ms" onclick="openAthlete(\''+a.uid+'\')">';
     if (flags.length || a.rec){ h += '<div class="flagrow">';
       if (a.rec && a.rec.recovery_score!=null){ const sc=Math.round(a.rec.recovery_score);
         h += '<span class="flag rec '+recBand(sc)+'">'+sc+'% rec</span>'; }
       flags.forEach(f=>{ h += '<span class="flag l'+f.lvl+'">'+f.t+'</span>'; }); h += '</div>'; }
     h += '<div class="volhead"><span class="vh disp" style="font-size:19px">'+esc(a.name)+'</span>'
-      +'<span class="delta num '+(a.wkN>=WEEK_TARGET?"up":"down")+'">'+a.wkN+'/'+WEEK_TARGET+' this wk</span></div>';
-    h += '<p class="statline num">'+(a.last?("Last trained "+fmtDate(a.last)):"Never trained")+' \u00B7 '+a.total+' sessions \u00B7 '+(a.wkVol>=1000?(a.wkVol/1000).toFixed(1)+"k":a.wkVol)+' lb this week</p>';
+      +'<span class="delta num '+(a.wkN>=w.target?"up":"down")+'">'+a.wkN+'/'+w.target+' this wk</span></div>';
+    h += '<div class="cbody"><div class="sbody" role="img" aria-label="'+esc("This week: "+muscleSaid(w.muscle))+'">'+(BODY ? bodySvgs(w.sex,"r"+i+"_",w.muscle) : "")+'</div><div>'
+      + '<p class="cbn num"><b>'+t.d+'</b> of '+t.n+' planned sets this week</p>';
+    h += '<p class="statline num">'+(a.last?("Last trained "+fmtDate(a.last)):"Never trained")+' \u00B7 '+a.total+' sessions \u00B7 '+(a.wkVol>=1000?(a.wkVol/1000).toFixed(1)+"k":a.wkVol)+' lb this week</p></div></div>';
     if (a.lastNote) h += '<p class="hnote">\u270E '+esc(a.lastNote.t)+' <span style="color:var(--faint)">('+fmtDate(a.lastNote.d)+')</span></p>';
     h += '<div class="field" style="margin-top:10px" onclick="event.stopPropagation()"><label>Program</label><select class="progsel" onchange="assignProgram(\''+a.uid+'\', this.value)">';
     h += '<option value=""'+(a.program_id?'':' selected')+'>\u2014 none (built-in default)</option>';

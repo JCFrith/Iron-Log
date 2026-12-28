@@ -14,6 +14,7 @@ await p.evaluate(()=>{localStorage.setItem('iron-log-local-ok','1');localOnly=tr
   sessions=[{id:d.getTime(),date:d.toISOString(),workout:'A',entries:{'leg-press':[1,2,3,4].map(()=>({w:410,r:12})),'chest-press':[{w:170,r:9},{w:170,r:8}],'push-up':[{w:0,r:12},{w:0,r:10}]}}];
   bumpSessions(); workoutId='A'; clearEntered(true);});
 await p.waitForFunction(()=>document.querySelectorAll('#sbody path').length>50);
+await p.addStyleTag({content:'html{scroll-behavior:auto!important}'});   // a tap during a smooth scroll can miss its button
 const T=s=>p.locator(s).textContent(), pill=n=>p.locator('.spill').nth(n), v=id=>p.evaluate(id=>values[id],id);
 ok('opens on the plan', await T('#setsleft')==='10 sets left.' && await p.inputValue('#edit_w')==='415' && await p.inputValue('#edit_r')==='8', [await T('#setsleft'),await p.inputValue('#edit_w')]);
 await pill(0).tap(); let r=await v('leg-press');

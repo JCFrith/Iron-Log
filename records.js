@@ -415,7 +415,7 @@ function renderRecords(){
       const rng = x.ref_low!=null && x.ref_high!=null ? +x.ref_low+"–"+(+x.ref_high) : x.ref_high!=null ? "<"+(+x.ref_high) : x.ref_low!=null ? ">"+(+x.ref_low) : "";
       let tr = "";
       if (x.prev && x.prev.value!=null && x.value!=null){ const dlt = +x.value - +x.prev.value; tr = ' <span class="statline" style="margin:0;font-weight:600">'+(dlt>0?"▲":dlt<0?"▼":"–")+' from '+(+x.prev.value)+'</span>'; }
-      h += '<div class="trow"><span class="d">'+esc(nLabLabel(x.marker))+'<br><span style="font-size:11px">'+nDate(x.drawn_on)+(rng?' · ref '+rng:'')+'</span></span>'
+      h += '<div class="trow"><span class="d">'+esc(nLabLabel(x.marker))+'<br><span style="font-size:13px">'+nDate(x.drawn_on)+(rng?' · ref '+rng:'')+'</span></span>'
         + '<span class="s num"'+(x.flag?' style="color:var(--warn)"':'')+'>'+esc(v)+(x.unit?' <span style="color:var(--dim);font-weight:600">'+esc(x.unit)+'</span>':'')+(x.flag?' '+x.flag:'')+tr+'</span></div>';
     });
     h += '</div>'+(latest.length>12 ? '<button class="silink" onclick="nut.recAllLabs=!nut.recAllLabs;render()">'+(nut.recAllLabs?"Show fewer":"Show all "+latest.length)+'</button>' : '')+'</div>';
@@ -456,7 +456,7 @@ function renderRecords(){
 }
 function renderRecUpload(){
   const U = nut.recUp;
-  let h = '<div class="ncard"><b style="color:#fff;font-size:18px">'+REC_KINDS[U.kind]+'</b>';
+  let h = '<div class="ncard"><b style="color:#fff;font-size:17px">'+REC_KINDS[U.kind]+'</b>';
   if (U.status==="choose"){
     const tip = { dexa:"Upload the full scan report PDF from the clinic. Iron Log reads total mass, lean mass, fat, and visceral fat.",
       pnoe:"Upload the PNOE or metabolic test report. Iron Log reads your measured resting burn (RMR).",

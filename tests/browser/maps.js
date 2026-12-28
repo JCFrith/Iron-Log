@@ -38,7 +38,7 @@ const size=()=>p.evaluate(()=>[document.documentElement.scrollWidth,innerWidth])
 for (const x of [390,320]){ await p.setViewportSize({width:x,height:844}); const o=await size(); ok('progress: no sideways scroll at '+x,o[0]<=o[1],o); }
 await p.setViewportSize({width:390,height:844});
 const shot=async(n,sel)=>{ if(process.env.SHOTS){ await p.clock.runFor(1500); await p.locator(sel).first().evaluate(e=>e.scrollIntoView({block:'start'})); await p.screenshot({path:process.env.SHOTS+'/'+n+'.png'}); } };
-await shot('week','.volhead:has-text("planned sets")'); await shot('year','.year');
+await shot('week','.phead'); await shot('year','.year');
 // roster: each athlete against their own program
 await p.evaluate(()=>{ const five={...P,weekTarget:5,schedule:{1:'A',2:'A',3:'A',4:'A',5:'A'}};
   const A=(uid,name,program_id,ss)=>({uid,name,program_id,total:ss.length,wkN:ss.length,wkVol:12000,last:ss.length?ss[0].date:null,lastNote:null,sessions:ss,notes:[],rec:null,days:[]});

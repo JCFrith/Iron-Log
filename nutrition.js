@@ -57,12 +57,12 @@ const nut = {
 (function injectFoodCss(){
   const css = `
   .ntop { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:4px 2px 14px; }
-  .ntitle { position:relative; display:flex; align-items:center; gap:4px; color:#fff; font-size:30px; font-weight:900; letter-spacing:-.02em; }
+  .ntitle { position:relative; display:flex; align-items:center; gap:4px; color:#fff; font-size:28px; font-weight:900; letter-spacing:-.02em; }
   .ntitle .nic { color:var(--dim); }
-  .ntitle input { position:absolute; inset:0; width:100%; height:100%; opacity:0; border:0; font-size:16px; }
-  .nburn { display:flex; align-items:center; gap:7px; padding:8px 14px 8px 11px; border-radius:99px; background:rgba(var(--accent-rgb),.14); border:1px solid rgba(var(--accent-rgb),.35); color:#fff; }
-  .nburn .nic { color:var(--accent-hi); }
-  .nburn b { font-size:16px; } .nburn span { color:var(--dim); font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; }
+  .ntitle input { position:absolute; inset:0; width:100%; height:100%; opacity:0; border:0; font-size:17px; }
+  .nburn { display:flex; align-items:center; gap:7px; padding:8px 14px 8px 11px; border-radius:99px; background:rgba(255,255,255,.05); border:1px solid var(--border2); color:#fff; }
+  .nburn .nic { color:var(--dim); }
+  .nburn b { font-size:17px; } .nburn span { color:var(--dim); font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; }
   .nweek { display:grid; grid-template-columns:repeat(7,1fr); gap:2px; margin:0 0 14px; }
   .nwd { display:flex; flex-direction:column; align-items:center; gap:6px; padding:4px 0; border:0; background:none; color:var(--dim); font-size:13px; font-weight:700; }
   .nwd .dot { width:5px; height:5px; border-radius:9px; background:transparent; }
@@ -70,70 +70,70 @@ const nut = {
   .nwd.fut { opacity:.35; }
   .nwd svg { display:block; }
   .ncard { border-radius:20px; padding:18px; margin-bottom:12px; background:linear-gradient(145deg,rgba(28,28,28,.92),rgba(17,17,17,.88)); border:1px solid var(--border); position:relative; }
-  .ncal .nl { color:var(--dim); font-size:14px; font-weight:700; display:flex; justify-content:space-between; }
+  .ncal .nl { color:var(--dim); font-size:15px; font-weight:700; display:flex; justify-content:space-between; }
   .ncal .nrow { display:flex; justify-content:space-between; align-items:baseline; margin:8px 0 14px; }
   .ncal .big { color:#fff; font-size:28px; font-weight:900; } .ncal .big small { color:var(--dim); font-size:15px; font-weight:700; }
-  .ncal .left { color:#fff; font-size:20px; font-weight:800; } .ncal .left small { color:var(--dim); font-size:13px; font-weight:700; margin-left:3px; }
+  .ncal .left { color:#fff; font-size:22px; font-weight:800; } .ncal .left small { color:var(--dim); font-size:13px; font-weight:700; margin-left:3px; }
   .ntrack { height:9px; border-radius:99px; background:rgba(255,255,255,.08); overflow:hidden; }
   .nfill { height:100%; border-radius:99px; background:linear-gradient(90deg,var(--accent-deep),var(--accent-hi)); transition:width .5s ease; }
   .over .nfill { background:var(--warn); }
   .nmac { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; padding-top:22px; }
-  .nmac .ml { color:var(--dim); font-size:13.5px; font-weight:700; }
-  .nmac .mv { color:#fff; font-size:19px; font-weight:900; margin:5px 0 10px; } .nmac .mv small { color:var(--dim); font-size:13px; font-weight:700; }
+  .nmac .ml { color:var(--dim); font-size:13px; font-weight:700; }
+  .nmac .mv { color:#fff; font-size:17px; font-weight:900; margin:5px 0 10px; } .nmac .mv small { color:var(--dim); font-size:13px; font-weight:700; }
   .nswap { position:absolute; top:10px; right:10px; width:36px; height:36px; border-radius:99px; border:0; background:rgba(255,255,255,.07); color:var(--text); display:grid; place-items:center; }
   .nsec { display:flex; justify-content:space-between; align-items:center; margin:20px 2px 10px; }
-  .nsec h2 { color:#fff; font-size:20px; font-weight:900; margin:0; }
-  .nsec button { border:0; background:none; color:var(--accent-hi); font-size:15px; font-weight:800; }
+  .nsec h2 { color:#fff; font-size:22px; font-weight:900; margin:0; }
+  .nsec button { border:0; background:none; color:var(--text); font-size:15px; font-weight:800; }
   .nsec button.nsech { display:flex; align-items:center; gap:6px; padding:4px 0; color:#fff; min-height:40px; }
   .nsech .nic { color:var(--dim); transition:transform .2s ease; }
   .nsech.shut .nic { transform:rotate(-90deg); }
-  .nsec .nsecsum { color:var(--dim); font-size:12.5px; font-weight:700; margin-left:4px; }
+  .nsec .nsecsum { color:var(--dim); font-size:13px; font-weight:700; margin-left:4px; }
   .nmx { margin:2px 0 0 40px; color:var(--dim); font-size:13px; font-weight:700; }
   .nitem.tap { cursor:pointer; }
-  .nitem .nn b .go { color:var(--accent-hi); font-size:12px; font-weight:800; margin-left:6px; }
+  .nitem .nn b .go { color:var(--accent-hi); font-size:13px; font-weight:800; margin-left:6px; }
   .nitemx { padding:2px 0 10px; }
   .nitemx .nmacrow { margin-top:6px; }
   .nmeal { border-radius:18px; padding:14px 14px 14px 16px; margin-bottom:10px; background:linear-gradient(145deg,rgba(28,28,28,.92),rgba(17,17,17,.88)); border:1px solid var(--border); }
   .nmh { display:flex; align-items:center; gap:14px; }
-  .nmh .nic { color:var(--accent-hi); flex:none; }
-  .nmh .nmn { flex:1; min-width:0; } .nmh .nmn b { display:block; color:#fff; font-size:17px; font-weight:700; } .nmh .nmn span { color:var(--dim); font-size:12.5px; }
+  .nmh .nic { color:var(--dim); flex:none; }
+  .nmh .nmn { flex:1; min-width:0; } .nmh .nmn b { display:block; color:#fff; font-size:17px; font-weight:700; } .nmh .nmn span { color:var(--dim); font-size:13px; }
   .ndots { width:40px; height:40px; border:0; border-radius:99px; background:none; color:var(--dim); display:grid; place-items:center; }
-  .nlog { min-width:68px; min-height:40px; padding:0 18px; border:0; border-radius:99px; background:rgba(var(--accent-rgb),.18); color:var(--accent-hi); font-size:16px; font-weight:800; }
+  .nlog { min-width:68px; min-height:40px; padding:0 18px; border:0; border-radius:99px; background:rgba(var(--accent-rgb),.18); color:var(--accent-hi); font-size:17px; font-weight:800; }
   .nmenu { display:flex; gap:8px; margin-top:10px; }
-  .nmenu button { flex:1; min-height:40px; border-radius:12px; border:1px solid var(--border2); background:rgba(255,255,255,.04); color:var(--text); font-weight:700; font-size:13.5px; }
-  .nitem { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:9px 0 0; margin-top:9px; border-top:1px solid rgba(255,255,255,.06); font-size:13.5px; }
+  .nmenu button { flex:1; min-height:40px; border-radius:12px; border:1px solid var(--border2); background:rgba(255,255,255,.04); color:var(--text); font-weight:700; font-size:13px; }
+  .nitem { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:9px 0 0; margin-top:9px; border-top:1px solid rgba(255,255,255,.06); font-size:13px; }
   .nitem .nn { min-width:0; } .nitem .nn b { display:block; color:var(--text); font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-  .nitem .nn span { color:var(--dim); font-size:12px; }
+  .nitem .nn span { color:var(--dim); font-size:13px; }
   .nitem .nm { text-align:right; white-space:nowrap; font-weight:800; color:#fff; }
   .nhead { display:flex; align-items:center; gap:8px; margin:2px 0 14px; }
   .nhead button.nb { width:42px; height:42px; border-radius:99px; border:0; background:rgba(255,255,255,.07); color:#fff; display:grid; place-items:center; flex:none; }
-  .nhead h2 { flex:1; color:#fff; font-size:21px; font-weight:900; margin:0; }
+  .nhead h2 { flex:1; color:#fff; font-size:22px; font-weight:900; margin:0; }
   .ntiles { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:12px; }
-  .ntile { display:flex; flex-direction:column; align-items:center; gap:7px; padding:14px 6px; border-radius:16px; border:1px solid rgba(var(--accent-rgb),.3); background:rgba(var(--accent-rgb),.1); color:#fff; font-size:13px; font-weight:800; }
-  .ntile .nic { color:var(--accent-hi); }
-  .ninput { width:100%; min-height:46px; padding:0 14px; border-radius:13px; border:1px solid var(--border2); background:rgba(0,0,0,.28); color:var(--text); font-size:16px; }
+  .ntile { display:flex; flex-direction:column; align-items:center; gap:7px; padding:14px 6px; border-radius:16px; border:1px solid var(--border2); background:rgba(255,255,255,.04); color:#fff; font-size:13px; font-weight:800; }
+  .ntile .nic { color:var(--dim); }
+  .ninput { width:100%; min-height:46px; padding:0 14px; border-radius:13px; border:1px solid var(--border2); background:rgba(0,0,0,.28); color:var(--text); font-size:17px; }
   .ninput:focus { border-color:var(--accent); outline:none; }
   .nsearch { display:grid; grid-template-columns:1fr auto; gap:8px; }
   .nseg { display:flex; gap:6px; margin:12px 0 4px; }
-  .nseg button { flex:1; min-height:38px; border-radius:11px; border:1px solid var(--border2); background:none; color:var(--dim); font-weight:800; font-size:13.5px; }
+  .nseg button { flex:1; min-height:38px; border-radius:11px; border:1px solid var(--border2); background:none; color:var(--dim); font-weight:800; font-size:13px; }
   .nseg button.on { border-color:var(--accent); background:rgba(var(--accent-rgb),.16); color:#fff; }
-  .nres button.nr { display:flex; justify-content:space-between; gap:10px; align-items:center; width:100%; text-align:left; padding:11px 2px; border:0; border-top:1px solid rgba(255,255,255,.06); background:none; color:var(--text); font-size:14px; }
-  .nres .nr b { display:block; font-weight:700; } .nres .nr span { color:var(--dim); font-size:12px; } .nres .nr .k { color:#fff; font-weight:800; white-space:nowrap; }
-  .nsrc { display:inline-block; margin-left:6px; padding:1px 6px; border-radius:6px; background:rgba(255,255,255,.07); color:var(--dim); font-size:10px; font-weight:800; letter-spacing:.04em; text-transform:uppercase; vertical-align:1px; }
+  .nres button.nr { display:flex; justify-content:space-between; gap:10px; align-items:center; width:100%; text-align:left; padding:11px 2px; border:0; border-top:1px solid rgba(255,255,255,.06); background:none; color:var(--text); font-size:15px; }
+  .nres .nr b { display:block; font-weight:700; } .nres .nr span { color:var(--dim); font-size:13px; } .nres .nr .k { color:#fff; font-weight:800; white-space:nowrap; }
+  .nsrc { display:inline-block; margin-left:6px; padding:1px 6px; border-radius:6px; background:rgba(255,255,255,.07); color:var(--dim); font-size:13px; font-weight:800; letter-spacing:.04em; text-transform:uppercase; vertical-align:1px; }
   .ngrid { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px; }
   .ngrid .wide { grid-column:1 / -1; }
-  .ngrid label { display:block; color:var(--dim); font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.06em; margin:0 0 4px 2px; }
+  .ngrid label { display:block; color:var(--dim); font-size:13px; font-weight:800; text-transform:uppercase; letter-spacing:.06em; margin:0 0 4px 2px; }
   .nmacrow { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-top:12px; text-align:center; }
   .nmacrow div { padding:10px 2px; border-radius:12px; background:rgba(255,255,255,.04); }
-  .nmacrow b { display:block; color:#fff; font-size:17px; } .nmacrow span { color:var(--dim); font-size:11px; font-weight:700; text-transform:uppercase; }
-  .nwhy { margin-top:8px; color:var(--dim); font-size:12px; line-height:1.5; }
-  .nwarn { margin-top:10px; padding:10px 12px; border-radius:12px; background:rgba(251,191,36,.08); color:var(--warn); font-size:12.5px; line-height:1.45; }
+  .nmacrow b { display:block; color:#fff; font-size:17px; } .nmacrow span { color:var(--dim); font-size:13px; font-weight:700; text-transform:uppercase; }
+  .nwhy { margin-top:8px; color:var(--dim); font-size:13px; line-height:1.5; }
+  .nwarn { margin-top:10px; padding:10px 12px; border-radius:12px; background:rgba(251,191,36,.08); color:var(--warn); font-size:13px; line-height:1.45; }
   .nbtnrow { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:14px; }
   .nimg { width:100%; max-height:220px; object-fit:contain; border-radius:12px; margin-top:10px; background:#000; }
   .nrec { display:flex; justify-content:space-between; align-items:center; gap:10px; width:100%; text-align:left; padding:14px 16px; margin-bottom:10px; border-radius:18px; border:1px solid var(--border); background:linear-gradient(145deg,rgba(28,28,28,.92),rgba(17,17,17,.88)); color:var(--text); }
-  .nrec .nic { color:var(--accent-hi); }
+  .nrec .nic { color:var(--dim); }
   .nrec { cursor:pointer; } .nrec > div { min-width:0; } .nrec .delbtn { flex:none; }
-  .nrec b { display:block; color:#fff; font-size:16px; } .nrec span { color:var(--dim); font-size:12.5px; }
+  .nrec b { display:block; color:#fff; font-size:17px; } .nrec span { color:var(--dim); font-size:13px; }
   .nscan { position:fixed; inset:0; z-index:9999; background:#000; display:flex; flex-direction:column; }
   .nscan video { flex:1; width:100%; object-fit:cover; }
   .nscan .guide { position:absolute; left:10%; right:10%; top:36%; height:22%; border:3px solid var(--accent); border-radius:16px; box-shadow:0 0 0 9999px rgba(0,0,0,.45); pointer-events:none; }
@@ -967,7 +967,7 @@ function renderFood(){
   const t = nTotals(), tg = nTargetsFor(nut.day);
   const kT = tg ? tg.kcal : 0, left = kT - t.kcal;
   h += '<div class="ncard ncal'+(kT && t.kcal>kT*1.05?" over":"")+'"><div class="nl"><span>Calories</span>'
-    +'<button class="silink" style="font-size:12.5px;padding:0" onclick="nut.dayTypeOverride[nut.day]=nIsTrainingDay(nut.day)?\'rest\':\'train\';render()">'+(nIsTrainingDay(nut.day)?"Training day":"Rest day")+'</button></div>'
+    +'<button class="silink" style="font-size:13px;padding:0" onclick="nut.dayTypeOverride[nut.day]=nIsTrainingDay(nut.day)?\'rest\':\'train\';render()">'+(nIsTrainingDay(nut.day)?"Training day":"Rest day")+'</button></div>'
     +'<div class="nrow"><span class="big num">'+nNum(t.kcal)+' cal'+(kT?' <small>/ '+nNum(kT)+'</small>':'')+'</span>'
     +(kT?'<span class="left num">'+nNum(Math.abs(left))+'<small>'+(left>=0?"left":"over")+'</small></span>':'')+'</div>'
     +'<div class="ntrack"><div class="nfill" style="width:'+(kT?Math.min(100,t.kcal/kT*100):0)+'%"></div></div></div>';
@@ -1078,7 +1078,7 @@ function renderFoodAdd(){
       +'<input class="ninput" inputmode="decimal" placeholder="Fat g" value="'+esc(m.f)+'" oninput="nut.manual.f=this.value"></div>'
       +'<div class="nbtnrow"><button class="sibtn" onclick="nAddManual()">Add</button><span class="statline" style="margin:0">Leave calories blank to calculate from macros.</span></div></div>';
   }
-  h += '<div class="nsearch"><input class="ninput" id="nq" type="search" placeholder="Search foods or type a barcode" onkeydown="if(event.key===\'Enter\')nSearch()" enterkeyhint="search">'
+  h += '<div class="nsearch"><input class="ninput" id="nq" type="search" placeholder="Food or barcode" onkeydown="if(event.key===\'Enter\')nSearch()" enterkeyhint="search">'
     +'<button class="sibtn" onclick="nSearch()">Search</button></div><div class="nres" id="nres"></div>';
   const segB = (k,l)=>'<button class="'+(nut.addTab===k?"on":"")+'" onclick="nut.addTab=\''+k+'\';render()">'+l+'</button>';
   if (!isRec) h += '<div class="nseg">'+segB("recent","Recent")+segB("meals","Saved meals")+segB("recipes","Recipes")+'</div>';
@@ -1106,7 +1106,7 @@ function renderFoodPick(){
   let h = nHead(isRec ? "Add ingredient" : "Log "+((MEAL_TYPES.find(x=>x[0]===(nut.target||{}).type)||[0,"food"])[1]));
   const s = nScaled(f, nut.qty, nut.unit);
   const unitLabel = f.source==="recipe" && f.kind==="meal" ? "meals" : "servings";
-  h += '<div class="ncard"><b style="color:#fff;font-size:18px">'+esc((f.brand && f.source!=="recipe" ? f.brand+" " : "")+f.name)+'</b>'
+  h += '<div class="ncard"><b style="color:#fff;font-size:17px">'+esc((f.brand && f.source!=="recipe" ? f.brand+" " : "")+f.name)+'</b>'
     +'<p class="statline" style="margin-top:4px">Serving: '+esc(nServingText(f))+' \u00B7 '+r0(f.per.kcal)+' cal'+(f.barcode?' \u00B7 barcode '+esc(f.barcode):'')+'</p>'
     +'<div class="nsearch" style="margin-top:12px"><input class="ninput" id="nqty" inputmode="decimal" value="'+esc(nut.qty)+'" oninput="nut.qty=this.value;nPaintPick()" aria-label="Amount">'
     +(f.serving_g && f.source!=="recipe" ? '<div class="nseg" style="margin:0"><button class="'+(nut.unit!=="g"?"on":"")+'" onclick="nSetUnit(\'serving\')">'+unitLabel+'</button><button class="'+(nut.unit==="g"?"on":"")+'" onclick="nSetUnit(\'g\')">grams</button></div>'

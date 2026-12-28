@@ -52,6 +52,15 @@ const cases = [
     s: [S('2026-09-28T17:00', 'bench-press', [[185, 6], [185, 6], [185, 6]]), S('2026-10-05T17:00', 'bench-press', [[185, 7], [185, 7], [185, 7]]),
         S('2026-10-08T17:00', 'bench-press', [[185, 6], [185, 6], [185, 6]], { noProg: true }), S('2026-10-12T17:00', 'bench-press', [[185, 7], [185, 7], [185, 7]])],
     expect: { mode: 'beat' } },
+  // ---- v18: time off ----
+  { n: 'back after 10+ days: repeats the last weight and reps', p: prog([ex({ min: 6, max: 8 })]),
+    s: [S('2026-10-04T17:00', 'bench-press', [[185, 8], [185, 8], [185, 8]])], expect: { mode: 'back', w: 185, r: '8/8/8' } },
+  { n: '9 days off still adds', p: prog([ex({ min: 6, max: 8 })]),
+    s: [S('2026-10-05T17:00', 'bench-press', [[185, 8], [185, 8], [185, 8]])], expect: { mode: 'add', w: 190 } },
+  { n: 'a lift not done for 2 weeks still adds if other days were trained', p: prog([ex({ min: 6, max: 8 })]),
+    s: [S('2026-09-30T17:00', 'bench-press', [[185, 8], [185, 8], [185, 8]]), S('2026-10-07T17:00', 'row', [[135, 5], [135, 5], [135, 5]], { workout: 'B' })], expect: { mode: 'add', w: 190 } },
+  { n: 'first session after the break is done: progress resumes', p: prog([ex({ min: 6, max: 8 })]),
+    s: [S('2026-09-20T17:00', 'bench-press', [[185, 8], [185, 8], [185, 8]]), S('2026-10-12T17:00', 'bench-press', [[185, 8], [185, 8], [185, 8]])], expect: { mode: 'add', w: 190 } },
   // ---- v16.2 ----
   { n: 'deload session never drives the next plan', p: prog([ex({})]),
     s: [S('2026-10-05T17:00', 'bench-press', [[185, 5], [185, 5], [185, 5]]), S('2026-10-12T17:00', 'bench-press', [[95, 5], [95, 5], [95, 5]], { deload: true })],

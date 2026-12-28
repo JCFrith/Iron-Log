@@ -1857,6 +1857,7 @@
   .menu { max-height:calc(100dvh - 84px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); overflow-y:auto; overscroll-behavior:contain; }
   /* 44pt minimum hit targets */
   .burger, .notebtn { width:44px !important; height:44px !important; }
+  .notebtn { display:grid; place-items:center; padding:0; }
   .stepper { grid-template-columns:44px minmax(46px,1fr) 44px !important; }
   .stepper button { min-width:44px !important; min-height:44px; }
   .silink { min-height:44px; display:inline-flex; align-items:center; }
@@ -2077,7 +2078,8 @@
   /* ============ v18: room, order, restraint ============
      Accent = the next thing to do, or work already done. Everything else is neutral.
      Type: 13 / 15 / 17 / 22 / 28 / 40. Spacing: steps of 8. */
-  header, header.hdr { padding:calc(clamp(8px, env(safe-area-inset-top), 16px) + env(safe-area-inset-top)) 16px 0; background:#0a0a0b; -webkit-backdrop-filter:none; backdrop-filter:none; box-shadow:none; }
+  /* iOS 26+ blurs about 44px below the status bar in the installed app, and CSS can't turn that off, so the logo starts under it */
+  header, header.hdr { padding:calc(clamp(8px, env(safe-area-inset-top), 31px) + env(safe-area-inset-top)) 16px 0; background:#0a0a0b; -webkit-backdrop-filter:none; backdrop-filter:none; box-shadow:none; }
   .hrow { min-height:44px; }
   .brand { font-size:22px; line-height:1; padding-left:16px; }
   .weekbadge { padding:0; border:0; background:none; box-shadow:none; -webkit-backdrop-filter:none; backdrop-filter:none; }
@@ -2112,8 +2114,8 @@
   .briefp { margin:0 0 8px; color:var(--dim); font-size:15px; line-height:1.5; } .briefp b { color:var(--text); }
   .warnstrip { margin-top:16px; }
   /* the map takes what is left once the weight and reps boxes have cleared the save bar */
-  .shero .sbody { height:clamp(72px, calc(100dvh - 664px - env(safe-area-inset-top) - max(8px, env(safe-area-inset-bottom) - 12px)), 240px); margin-top:0; }
-  .shero.started .sbody { height:clamp(72px, calc(100dvh - 664px - env(safe-area-inset-top) - max(8px, env(safe-area-inset-bottom) - 12px)), 104px); }
+  .shero .sbody { height:clamp(72px, calc(100dvh - 679px - env(safe-area-inset-top) - max(8px, env(safe-area-inset-bottom) - 12px)), 240px); margin-top:0; }
+  .shero.started .sbody { height:clamp(72px, calc(100dvh - 679px - env(safe-area-inset-top) - max(8px, env(safe-area-inset-bottom) - 12px)), 104px); }
   @media (max-height:700px){ .shero .sbody { display:none; } }   /* small phones: no room for both, and the boxes win */
   .sbody .cur { stroke:#fff; }
   .lvt { gap:8px; margin-top:8px; } .lvt i { color:var(--dim); }
@@ -2164,8 +2166,8 @@
 </div></header>
 <div class="ambient" aria-hidden="true"><div class="agrid"></div><div class="aorb a"></div><div class="aorb b"></div><div class="aorb c"></div></div>
 <main id="main"></main>
-<script src="nutrition.js?v=18.0"></script>
-<script src="records.js?v=18.0"></script>
+<script src="nutrition.js?v=18.1"></script>
+<script src="records.js?v=18.1"></script>
 <script>
 
 "use strict";
@@ -2292,7 +2294,7 @@ SCHEDULE = BUILTIN_SCHEDULE;
 const SUPA = "https://dercdbnghufetxjplpgq.supabase.co";
 const SUPA_KEY = "sb_publishable_DwhAO12EzwOlMgLUpxdwkg_AuXGS3lY";
 const AUTH_KEY = "iron-log-auth";
-const APP_VERSION = "18.0";
+const APP_VERSION = "18.1";
 const THEMES = { ember:"Ember", rose:"Rose", ocean:"Ocean", forest:"Forest", crimson:"Crimson" };
 let theme = "ember";
 try { const t = localStorage.getItem("iron-log-theme"); if (t && THEMES[t]) theme = t; } catch(e){}
@@ -4056,7 +4058,7 @@ function _planForRaw(e){
   const n = Math.max(e.sets, Math.min(last.sets.length, 6));
   const gap = longestGap(last.date);
   if (gap>=LAYOFF_DAYS) return {mode:"back", last, topW, bw:!!e.bw, pol, gap,
-    sets:Array.from({length:n},(_,i)=>({w:e.bw?0:topW, r: pol==="linear" || !last.sets[i] ? e.min : pol==="time" ? last.sets[i].r : Math.min(last.sets[i].r, e.max)}))};
+    sets:Array.from({length:n},(_,i)=>({w:e.bw?0:(last.sets[i]&&last.sets[i].w)||topW, r: pol==="linear" || !last.sets[i] ? e.min : pol==="time" ? last.sets[i].r : Math.min(last.sets[i].r, e.max)}))};
   const enough = last.sets.length >= e.sets;
   const eff = maxEffort(last.sets), cap = e.rpeCap || PROG_RPECAP;
   const capped = !!(cap && eff && eff > cap);
@@ -4108,7 +4110,7 @@ function coachCopy(e, plan){
       if (plan.pol==="time") return "Beat last: "+ls.map(s=>s.r).join(" / ")+" s \u2192 "+plan.sets.map(s=>s.r).join(" / ")+" s.";
       return e.bw ? "Beat last: "+ls.map(s=>s.r).join(" / ")+" \u2192 "+plan.sets.map(s=>s.r).join(" / ")+"."
         : "Stay at "+plan.topW+" lb. Beat last: "+ls.map(s=>s.r).join(" / ")+" \u2192 "+plan.sets.map(s=>s.r).join(" / ")+".";
-    case "back": return plan.gap+" days off, so repeat "+(e.bw||!plan.topW ? "last time" : plan.topW+" lb")+". Progress picks up again next session.";
+    case "back": return plan.gap+" days off, so repeat last time. Progress picks up again next session.";
     case "off": return plan.last ? "No auto-progression on this one. Log what you did; last time is shown below." : "No auto-progression on this one. Log what you did.";
     default: return "First session \u2014 set a baseline you can hit for "+rngTxt(e)+" clean "+unitTxt(e)+".";
   }
@@ -5034,7 +5036,8 @@ function refreshSession(flash){
     b.children[1].textContent = type || (!x.done ? "Set "+(i+1) : Number(x.w)>0 ? x.w+(rows.length<5?" lb":"") : "Done");
     b.setAttribute("aria-label", "Set "+(i+1)+(type?" "+type:"")+", "+x.r+" "+unitTxt(e)+(Number(x.w)>0?" at "+x.w+" pounds":"")+", "+(x.done?"logged, tap to edit":"tap to log"));
   });
-  const ref = tg[all ? si : nx], lastW = plan.last ? Math.max(...plan.last.sets.map(x=>x.w||0)) : 0, diff = Math.round((Number(ref.w)-lastW)*100)/100;
+  const ri = all ? si : nx, ref = tg[ri], was = plan.mode==="back" && plan.last.sets[ri];   // a repeat compares set by set
+  const lastW = was ? was.w||0 : plan.last ? Math.max(...plan.last.sets.map(x=>x.w||0)) : 0, diff = Math.round((Number(ref.w)-lastW)*100)/100;
   $("lvtoday").textContent = Number(ref.w)>0 ? ref.w+" lb" : plan.sets || e.bw ? "Bodyweight" : "Enter weight";
   if (Number(ref.w)>0 && lastW>0 && diff){ const d = document.createElement("i"); d.textContent = (diff>0?" +":" \u2212")+Math.abs(diff); $("lvtoday").appendChild(d); }
   const old = _planCache[workoutId] && _planCache[workoutId].best[e.id];

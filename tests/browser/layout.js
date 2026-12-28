@@ -23,6 +23,8 @@ const fit=p=>p.evaluate(()=>{const q=s=>document.querySelector(s).getBoundingCli
 (async()=>{const b=await chromium.launch();
 await Promise.all(Object.keys(PH).map(async ph=>{ const p=await open(b,ph,[[-16,'A'],[-14,'B']]);   // time off = the longest call line
   let f=await fit(p); ok(ph+': weight and reps boxes clear the save bar',f.boxes<=f.bar&&f.sw<=f.w,f);
+  const top=await p.evaluate(()=>document.querySelector('.brand').getBoundingClientRect().top); ok(ph+': logo starts below the strip iOS blurs',!PH[ph][2]||top>=PH[ph][2]+42,top);
+  const off=await p.evaluate(()=>{const c=e=>{const r=e.getBoundingClientRect();return r.left+r.width/2;},s=document.querySelector('.notebtn svg');return Math.abs(c(s)-c(s.parentNode));}); ok(ph+': plates icon is centered',off<1,off);
   await p.locator('.spill').nth(0).tap(); await p.clock.runFor(700); f=await fit(p); ok(ph+': still clear while resting',f.boxes<=f.bar&&f.sw<=f.w,f);
   await p.evaluate(()=>{openLift('machine-chest-press');scrollTo(0,0);}); await p.clock.runFor(700); f=await fit(p); ok(ph+': still clear on the next lift',f.boxes<=f.bar,f);
   ok(ph+': no page errors',!p.errs.length,p.errs); await p.context().close(); }));
@@ -30,6 +32,8 @@ await Promise.all(Object.keys(PH).map(async ph=>{ const p=await open(b,ph,[[-16,
 let p=await open(b,'max',[[-16,'A'],[-14,'B']]); const T=s=>p.locator(s).first().textContent();
 ok('call line: time off, recovery, one instruction',(await T('.scall'))==='14 days off, so repeat your last weights. Recovery 62%. Stop a rep shy of failure.Why \u203A',await T('.scall'));
 ok('the plan repeats the weight, and the card does not say it again',await p.inputValue('#edit_w')==='100'&&await p.locator('.cardwhy').count()===0,await p.inputValue('#edit_w'));
+await p.evaluate(()=>{sessions[0].entries['leg-press'][0].w=80;bumpSessions();render();});
+ok('a ramped set repeats its own weight, not shown as a drop',await p.inputValue('#edit_w')==='80'&&(await T('#lvtoday'))==='80 lb',await T('#lvtoday'));
 await p.locator('.scall').tap(); await p.clock.runFor(600); ok('tap opens the briefing',/HRV 39/.test(await T('.sheet'))); await p.evaluate(()=>toggleBrief()); ok('and it closes',await p.locator('.sheet').count()===0);
 const cls=()=>p.getAttribute('.savebtn','class');
 await p.locator('.spill').nth(0).tap(); ok('Save stays quiet mid-workout',!/ready|idle/.test(await cls()),await cls());

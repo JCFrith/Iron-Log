@@ -55,6 +55,8 @@ const cases = [
   // ---- v18: time off ----
   { n: 'back after 10+ days: repeats the last weight and reps', p: prog([ex({ min: 6, max: 8 })]),
     s: [S('2026-10-04T17:00', 'bench-press', [[185, 8], [185, 8], [185, 8]])], expect: { mode: 'back', w: 185, r: '8/8/8' } },
+  { n: 'back repeats each set at its own weight', p: prog([ex({ sets: 4, min: 8, max: 12, cat: 'quads' })]),
+    s: [S('2026-10-01T17:00', 'bench-press', [[360, 12], [390, 12], [390, 12], [390, 12]])], expect: { mode: 'back', w: 360, r: '12/12/12/12', ws: '360/390/390/390' } },
   { n: '9 days off still adds', p: prog([ex({ min: 6, max: 8 })]),
     s: [S('2026-10-05T17:00', 'bench-press', [[185, 8], [185, 8], [185, 8]])], expect: { mode: 'add', w: 190 } },
   { n: 'a lift not done for 2 weeks still adds if other days were trained', p: prog([ex({ min: 6, max: 8 })]),
@@ -109,7 +111,7 @@ for (const c of cases) {
   const r = await p.evaluate(([pg]) => {
     applyProgram(pg); bumpSessions();
     const e = WORKOUTS.A.exercises[0]; const pl = planFor(e);
-    return { mode: pl.mode, w: pl.sets ? pl.sets[0].w : null, r: pl.sets ? pl.sets.map(x => x.r).join('/') : null, stall: isStalled(e.id), copy: coachCopy(e, pl) };
+    return { mode: pl.mode, w: pl.sets ? pl.sets[0].w : null, r: pl.sets ? pl.sets.map(x => x.r).join('/') : null, ws: pl.sets ? pl.sets.map(x => x.w).join('/') : null, stall: isStalled(e.id), copy: coachCopy(e, pl) };
   }, [c.p]);
   const ok = Object.entries(c.expect).every(([k, v]) => r[k] === v) && (c.stall === undefined || r.stall === c.stall) && !p.errs.length;
   if (!ok) fail++;

@@ -23,7 +23,9 @@ ok('heavier than ever shows as a new best at once', (await T('#lvbest'))==='New 
 await p.clock.runFor(1000);
 const col=()=>p.evaluate(()=>document.getElementById('sb'+Object.keys(GROUP_SLUGS).indexOf('Quads')).children[0].style.stopColor); const c1=await col();
 await pill(0).tap(); r=await v('leg-press');
-ok('tapping a logged set only selects it', r[0].r==='8'&&await T('#setsleft')==='9 sets left.', r);
+ok('tapping a logged set turns it off and stops its rest', !r[0].r&&r[0].w==='415'&&await T('#setsleft')==='10 sets left.'&&!(await p.isVisible('#restchip'))&&await pill(0).getAttribute('aria-pressed')==='false', r);
+await pill(0).tap(); r=await v('leg-press');
+ok('and tapping it again turns it back on', r[0].r==='8'&&await T('#setsleft')==='9 sets left.'&&await p.isVisible('#restchip')&&await pill(0).getAttribute('aria-pressed')==='true', r);
 await p.locator('[aria-label="decrease reps"]').tap(); r=await v('leg-press');
 ok('minus corrects the logged reps', r[0].r==='7'&&!r[1].r, r);
 // type a new weight, then tap the next set straight away: both must land
@@ -32,7 +34,11 @@ ok('typed weight then an immediate tap logs with it, and carries forward', r[0].
 await p.clock.runFor(1000); ok('muscle gets brighter as sets are done', c1!==await col(), c1);
 await p.fill('#edit_w',''); await p.locator('#edit_w').blur(); ok('clearing the box never blanks a logged weight', (await v('leg-press'))[1].w==='405'&&await p.inputValue('#edit_w')==='405');
 await p.fill('#edit_w','402,5'); await p.locator('#edit_w').blur(); ok('comma decimals work', (await v('leg-press'))[1].w==='402.5', await v('leg-press'));
-await p.locator('#sundo').tap(); ok('undo reopens the set and stops its rest', !(await v('leg-press'))[1].r&&await T('#setsleft')==='9 sets left.'&&!(await p.isVisible('#restchip')));
+// an earlier set toggles too: its corrected reps come back, and the running rest is left alone
+const rest=()=>p.evaluate(()=>restEnd); const end=await rest();
+await pill(0).tap(); r=await v('leg-press'); ok('any set can be turned off, not only the last', !r[0].r&&r[1].r==='8'&&await T('#repslbl')==='Reps, set 1'&&await rest()===end, r);
+await p.clock.runFor(1000); await pill(0).tap(); r=await v('leg-press'); ok('turning it back on keeps its corrected reps and the running rest', r[0].r==='7'&&r[0].w==='405'&&await rest()===end, r);
+await pill(1).tap(); ok('turning off the latest set stops its rest', !(await v('leg-press'))[1].r&&await T('#setsleft')==='9 sets left.'&&!(await p.isVisible('#restchip')));
 await pill(1).tap(); await p.locator('#sadj').tap(); await p.fill('#edit_w','395'); await p.locator('#edit_w').blur(); r=await v('leg-press');
 ok('next set can be changed before logging it', r[1].w==='402.5'&&r[2].w==='395'&&!r[2].r, r);
 await pill(2).tap(); await pill(3).tap();

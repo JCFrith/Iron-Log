@@ -2049,6 +2049,7 @@
   .spill span { font-size:13px; white-space:nowrap; }
   .spill.next { border-color:var(--accent-hi); color:#fff; }
   .spill.done { border-color:var(--accent-deep); background:var(--accent-deep); color:#fff; }
+  .spill.sel:not(.done):not(.next) { border-color:var(--text); color:#fff; }
   .spill.done.sel { box-shadow:0 0 0 2px #17171a, 0 0 0 4px var(--text); }
   .spill:active { transform:scale(.96); }
   .sedit { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:14px; }
@@ -2166,8 +2167,8 @@
 </div></header>
 <div class="ambient" aria-hidden="true"><div class="agrid"></div><div class="aorb a"></div><div class="aorb b"></div><div class="aorb c"></div></div>
 <main id="main"></main>
-<script src="nutrition.js?v=18.1"></script>
-<script src="records.js?v=18.1"></script>
+<script src="nutrition.js?v=18.2"></script>
+<script src="records.js?v=18.2"></script>
 <script>
 
 "use strict";
@@ -2294,7 +2295,7 @@ SCHEDULE = BUILTIN_SCHEDULE;
 const SUPA = "https://dercdbnghufetxjplpgq.supabase.co";
 const SUPA_KEY = "sb_publishable_DwhAO12EzwOlMgLUpxdwkg_AuXGS3lY";
 const AUTH_KEY = "iron-log-auth";
-const APP_VERSION = "18.1";
+const APP_VERSION = "18.2";
 const THEMES = { ember:"Ember", rose:"Rose", ocean:"Ocean", forest:"Forest", crimson:"Crimson" };
 let theme = "ember";
 try { const t = localStorage.getItem("iron-log-theme"); if (t && THEMES[t]) theme = t; } catch(e){}
@@ -3364,7 +3365,7 @@ function renderTut(){
   h += '<div class="sheethead"><span class="sheettitle disp">How Iron Log works</span><span class="sheetsub">The 60-second tour</span></div>';
   h += T("Coach targets", "The lift card tells you what to do today. <b>Beat last</b>: same weight, one more rep. Hit the top of the rep range on every set and it flips to <b>\u25B2 Add weight</b>. First time on a lift? Set a comfortable baseline \u2014 the system takes it from there.");
   h += T("Workout timer", "Tap <b>Begin workout</b> when you start (or just log your first set \u2014 the clock starts itself). Saving stamps the duration, and once a workout has a couple of timed sessions the app tells you how long it usually takes, so you know what gym window to book.");
-  h += T("Logging", "Tap a set when you finish it. It logs the target weight and reps, starts your rest, and lights up the muscle. Missed the target? Change the reps or weight right after, or tap <b>Undo</b>. Changing the weight carries to the sets you have left. Tap any lift in the list to jump to it.");
+  h += T("Logging", "Tap a set when you finish it. It logs the target weight and reps, starts your rest, and lights up the muscle. Missed the target? Change the reps or weight right after. Tap a logged set again to turn it off, fix it, and tap it back on. Changing the weight carries to the sets you have left. Tap any lift in the list to jump to it.");
   h += T("Swap a lift", "Tap a lift\u2019s name to pick an alternative for that body part. The sub inherits today\u2019s sets and reps, builds its own history, and the prescribed lift returns next session.");
   h += T("Rest timer", "Starts automatically when you log a set. Tap the chip to skip.");
   h += T("Notes", "\u270E on a lift for lift notes (\u201Cknee tweaked set 2\u201D); the box under the lifts for session notes. Your coach sees both.");
@@ -3710,6 +3711,7 @@ let progressEx = "leg-press";
 let adjustOpen = null;
 let curLift = null, selSet = null;   // Session tab: lift on the card, set the steppers edit
 let lastLogged = "";                 // "lift:set" that started the current rest
+let offReps = {};                    // reps of sets tapped off, so tapping back on restores them
 let subs = {};       // slotKey -> substitute lift name (per session)
 let pickerFor = null; // prescribed exercise id whose picker is open
 let histEdit = null;  // session id being edited
@@ -3819,7 +3821,7 @@ try {
   window.addEventListener("pagehide", ()=>{ if (_draftTimer){ clearTimeout(_draftTimer); _flushDraft(); } });
 } catch(e){}
 function clearEntered(silent){
-  values={}; subs={}; sessionNote=""; noteDrafts={}; noProgDraft={}; sessNoProg=false;
+  values={}; offReps={}; subs={}; sessionNote=""; noteDrafts={}; noProgDraft={}; sessNoProg=false;
   adjustOpen=null; pickerFor=null; noteOpen=null; curLift=null; selSet=null; _planStamp=null;
   wkStart=0; if (wkTimerInt){ clearInterval(wkTimerInt); wkTimerInt=null; }
   stopRest(); clearDraft(); draftDay = dayKey(); lastEditAt = 0; savedSid = 0; savedSnap = "";
@@ -4899,7 +4901,7 @@ function setTargets(e, plan, rows){
     out.push({
       done: Number(x.r)>0,
       w: x.w!=="" && x.w!=null ? String(x.w) : (x.t || e.bw) ? "" : p ? String(p.w||"") : prevW,
-      r: Number(x.r)>0 ? String(x.r) : String((!x.t && p && p.r) || e.min || 1)
+      r: Number(x.r)>0 ? String(x.r) : String((offReps[e.id]||{})[i] || (!x.t && p && p.r) || e.min || 1)
     });
     if (!x.t) prevW = out[i].w;
   });
@@ -4956,7 +4958,7 @@ function renderLiftCard(e, plan){
   h += '<div class="sedit'+(e.bw?" one":"")+'">'
     +(e.bw?'':'<div><label for="edit_w">Weight, lb</label>'+stepper("w",e.inc||INC||5,"weight")+'</div>')
     +'<div><label for="edit_r" id="repslbl"></label>'+stepper("r",e.unit==="sec"?5:1,unit)+'</div></div>';
-  h += '<div class="sacts"><button class="sact" id="sundo" onclick="undoSet()"></button><button class="sact" id="sadj" onclick="selSet=null;refreshSession()"></button>'
+  h += '<div class="sacts"><button class="sact" id="sadj" onclick="selSet=null;refreshSession()"></button>'
     +'<button class="sact go" id="snext"></button><span id="shint">Tap a set when you finish it.</span></div>';
   if ((rpeOn || e.rpeCap || PROG_RPECAP) && rows.length){
     const capV = e.rpeCap || PROG_RPECAP;
@@ -4987,7 +4989,12 @@ function stepSet(f,d){
 }
 function tapSet(i){
   const e = findEx(curLift), plan = planFor(e), rows = rowsFor(e, plan), t = setTargets(e, plan, rows)[i];
-  if (t.done){ selSet = i; refreshSession(); return; }
+  if (t.done){   // tap again to turn it off; its boxes stay open so it can be fixed and tapped back on
+    (offReps[curLift] = offReps[curLift] || {})[i] = t.r;
+    typed(curLift, i, "r", "");
+    if (lastLogged===curLift+":"+i) stopRest();
+    selSet = i; refreshSession(); return;
+  }
   // a plan with weight 0 is a bodyweight lift; otherwise never guess a load
   if (!e.bw && t.w==="" && (rows[i].t || !plan.sets)){
     selSet = i; refreshSession();
@@ -4996,11 +5003,6 @@ function tapSet(i){
     return;
   }
   typed(curLift, i, "r", t.r);
-}
-function undoSet(){
-  const i = selIdx();
-  typed(curLift, i, "r", "");
-  if (lastLogged===curLift+":"+i) stopRest();
 }
 function openLift(id){
   curLift = id; selSet = null; render();
@@ -5034,7 +5036,8 @@ function refreshSession(flash){
     b.className = "spill"+(x.done?" done":i===nx?" next":"")+(i===si?" sel":"");
     b.children[0].textContent = x.r;
     b.children[1].textContent = type || (!x.done ? "Set "+(i+1) : Number(x.w)>0 ? x.w+(rows.length<5?" lb":"") : "Done");
-    b.setAttribute("aria-label", "Set "+(i+1)+(type?" "+type:"")+", "+x.r+" "+unitTxt(e)+(Number(x.w)>0?" at "+x.w+" pounds":"")+", "+(x.done?"logged, tap to edit":"tap to log"));
+    b.setAttribute("aria-label", "Set "+(i+1)+(type?" "+type:"")+", "+x.r+" "+unitTxt(e)+(Number(x.w)>0?" at "+x.w+" pounds":"")+", "+(x.done?"logged, tap to turn off":"tap to log"));
+    b.setAttribute("aria-pressed", x.done);
   });
   const ri = all ? si : nx, ref = tg[ri], was = plan.mode==="back" && plan.last.sets[ri];   // a repeat compares set by set
   const lastW = was ? was.w||0 : plan.last ? Math.max(...plan.last.sets.map(x=>x.w||0)) : 0, diff = Math.round((Number(ref.w)-lastW)*100)/100;
@@ -5048,11 +5051,10 @@ function refreshSession(flash){
   if ($("edit_w")) $("edit_w").value = tg[si].w;
   $("edit_r").value = tg[si].r;
   $("repslbl").textContent = (e.unit==="sec"?"Seconds":"Reps")+", set "+(si+1);
-  show($("sundo"), tg[si].done && "Undo set "+(si+1));
-  show($("sadj"), tg[si].done && !all && "Adjust set "+(nx+1));
+  show($("sadj"), !all && si!==nx && "Adjust set "+(nx+1));
   show($("snext"), all && next && "Next: "+next.name);
   if (all && next) $("snext").onclick = ()=>openLift(next.id);
-  $("shint").hidden = tg[si].done;
+  show($("shint"), all ? "" : tg[si].done ? "Tap a set again to turn it off." : "Tap a set when you finish it.");
   $("stype").textContent = "Set "+(si+1)+": "+(setTypeLabel(rows[si].t)||"Working");
   $("stype").className = "sact t"+(rows[si].t||"");
   show($("srm"), si>=e.sets && "Remove set "+(si+1));
@@ -5104,7 +5106,10 @@ function typed(exId,i,f,v){
   const logged = !was && Number(row.r)>0;
   if (f==="r") selSet = logged || was && Number(v)>0 ? i : null;
   if (logged){
-    haptic("set"); lastLogged = exId+":"+i; startRest(exId);
+    haptic("set");
+    const redo = (offReps[exId]||{})[i];   // fixing an earlier set never restarts a rest that is running
+    if (!redo || !(restEnd>Date.now())){ lastLogged = exId+":"+i; startRest(exId); }
+    if (redo) delete offReps[exId][i];
     if (!wkStart){ wkStart = Date.now(); startWkTick(); }
   }
   saveDraft(); liveTally();
@@ -5186,7 +5191,7 @@ function removeSet(exId, i){
   ensureRows(exId);
   const e = findEx(exId);
   if (i < e.sets || i >= values[exId].length) return; // core sets can't be removed
-  values[exId].splice(i,1); selSet = null;
+  values[exId].splice(i,1); delete offReps[exId]; selSet = null;
   saveDraft();
   liveTally();
   render();
